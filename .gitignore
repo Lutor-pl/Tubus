@@ -1,0 +1,12 @@
+# Bauergebnisse
+build/
+app/build/
+.gradle/
+local.properties
+*.apk
+*.aab
+# Signatur – niemals hochladen
+*.jks
+*.keystore
+keystore.properties
+Signatur/

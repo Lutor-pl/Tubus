@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+// Signaturschlüssel liegt außerhalb des Quellcodes: Tubus/Signatur/keystore.properties
+def keyFile = rootProject.file('../Signatur/keystore.properties')
+def keyProps = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+
+android {
+    namespace 'de.lutor.radio'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'de.lutor.tubus'
+        minSdk 26
+        targetSdk 35
+        versionCode 9
+        versionName '0.9'
+    }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile new File(keyFile.parentFile, keyProps['storeFile'])
+                storePassword keyProps['storePassword']
+                keyAlias keyProps['keyAlias']
+                keyPassword keyProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
