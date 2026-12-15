@@ -11,7 +11,7 @@ Radio, your own music, multiroom, alarm clock, sleep timer and lyrics.
 
 ## Why Tubus?
 
-A friend has small Raspberry Pis with Volumio connected to the sound systems in several rooms. He wasn't happy with the stock interface – setting up a web radio station in particular was far too complicated. So Tubus was born: simple, with clearly visible buttons. *Tubus* is Latin for "tube" – a nod to old valve radios – and the app icon is a glowing vacuum tube.
+A friend has small Raspberry Pis with Volumio connected to the sound systems in several rooms. He wasn't happy with the stock interface – setting up a web radio station in particular was far too complicated. A dedicated app is simply much easier to use for controlling Volumio than Volumio's own web interface. So Tubus was born: simple, with clearly visible buttons. *Tubus* is Latin for "tube" – a nod to old valve radios – and the app icon is a glowing vacuum tube.
 
 ## Features
 

@@ -11,7 +11,7 @@ Radio, eigene Musik, Multiroom, Wecker, Schlummer-Timer und Songtexte.
 
 ## Warum Tubus?
 
-Ein Kumpel hat an den Soundanlagen in mehreren Zimmern kleine Raspberry Pis mit Volumio hängen. Mit der Bedienung war er unzufrieden – vor allem einen Radiosender einzustellen war ihm viel zu kompliziert. So ist Tubus entstanden: schlicht und mit gut erkennbaren Tasten. *Tubus* ist lateinisch für „Röhre“ – passend zu alten Röhrenradios –, und das App-Symbol ist eine glühende Röhre.
+Ein Kumpel hat an den Soundanlagen in mehreren Zimmern kleine Raspberry Pis mit Volumio hängen. Mit der Bedienung war er unzufrieden – vor allem einen Radiosender einzustellen war ihm viel zu kompliziert. Über eine eigene App lässt sich Volumio einfach viel leichter bedienen als über die Weboberfläche von Volumio selbst. So ist Tubus entstanden: schlicht und mit gut erkennbaren Tasten. *Tubus* ist lateinisch für „Röhre“ – passend zu alten Röhrenradios –, und das App-Symbol ist eine glühende Röhre.
 
 ## Funktionen
 
