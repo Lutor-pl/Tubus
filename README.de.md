@@ -3,11 +3,11 @@
 🇬🇧 [English version](README.md)
 
 Fernbedienung für [Volumio](https://volumio.com)-Musikplayer – Android-App (WebView) und Weboberfläche.
-Radio, eigene Musik, Multiroom, Wecker, Schlummer-Timer und Songtexte.
+Webradio, eigene Musik, Musik vom Handy, Multiroom, Wecker, Schlummer-Timer und Songtexte.
 
 **[▶ Demo im Browser ausprobieren](https://lutor-pl.github.io/Tubus/)** – läuft ohne Volumio, mit ausgedachten Zimmern, Bands und Sendern.
 
-<img src="web/bilder/player.png" width="300" alt="Tubus auf dem Handy"> <img src="web/bilder/fold.png" width="520" alt="Tubus auf dem aufgeklappten Fold">
+<img src="web/bilder/player.png" width="200" alt="Player"> <img src="web/bilder/quelle.png" width="200" alt="Quellen als Kacheln"> <img src="web/bilder/radio.png" width="200" alt="Webradio"> <img src="web/bilder/zimmer.png" width="200" alt="Zimmer mit Lautstärkereglern">
 
 ## Warum Tubus?
 
@@ -15,15 +15,22 @@ Ein Kumpel hat an den Soundanlagen in mehreren Zimmern kleine Raspberry Pis mit 
 
 ## Funktionen
 
-- **Webradio leicht gemacht** – Sender weltweit suchen (radio-browser.info), antippen, mit dem Stern als Favorit merken
+- **Webradio leicht gemacht** – Sender als Kacheln entdecken: Toplisten, Genres, Länder, Sprachen, Regionen und Klangqualität, frei kombinierbar (etwa Rock aus Deutschland ab 256 kbit/s). Antippen spielt, Halten merkt als Favorit
+- **Alles in Kacheln** – Quellen, Musik, Playlists, Wiedergabeliste und Zimmer in schlichten, dunklen Kacheln; oben eine schmale Quellen-Leiste, nach rechts wischen geht eine Ebene zurück
 - **Eigene Musik** – Bibliothek nach Ordnern, Künstlern, Alben und Playlists durchsuchen, mit Wiedergabeliste
-- **Mehrere Zimmer** – jeder Pi ist ein Zimmer; die Musik mit einem Tipp in ein anderes Zimmer mitnehmen oder überall gleichzeitig spielen (Multiroom mit Lautstärke je Zimmer)
-- **Favoriten gelten für alle Zimmer gemeinsam**
+- **Musik vom Handy** – Alben, Künstler und Ordner auf dem Handy durchstöbern und über die Volumio-Player abspielen, mit Fortschrittsbalken und Spulen (MP3, FLAC, WAV)
+- **Mehrere Zimmer** – jeder Pi ist ein Zimmer; die Musik mit einem Tipp in ein anderes Zimmer mitnehmen oder überall gleichzeitig spielen, mit großem Lautstärkeregler pro Zimmer
+- **Favoriten** – Kachel halten merkt Sender, Lied, Album, Künstler oder Ordner; gelten für alle Zimmer gemeinsam
+- **Lautstärketasten** – die Tasten am Handy mit dem gewohnten Android-Balken, in Schritten von 2, 5 oder 10
 - **Wecker und Schlummer-Timer** – ein Wecker pro Zimmer mit Lieblingssender, auf Wunsch langsam lauter werdend, mit Schlummern
 - **Songtexte** – mitlaufende Songtexte von LRCLIB auf dem Cover, auf Wunsch auf dem Handy übersetzt
-- **Sperrbildschirm und Widget** – Steuerung über die Benachrichtigung, das Widget auf dem Startbildschirm und den Sperrbildschirm
+- **Benachrichtigung und Widget** – Steuerung über die Benachrichtigung und das Widget auf dem Startbildschirm
 - **Geräte verwalten** – Pis automatisch finden oder von Hand eintragen, Musik neu einlesen, neu starten oder ausschalten
-- Für Handys und Foldables (breite Ansicht, wenn aufgeklappt)
+- Für Handys, schmale Handys und Foldables (breite Ansicht, wenn aufgeklappt); immer dunkel
+
+## Neu in 0.17
+
+- Sperrbildschirm-Player entfernt – er hat nie zuverlässig funktioniert
 
 ## Aufbau
 

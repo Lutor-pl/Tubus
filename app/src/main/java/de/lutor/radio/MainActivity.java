@@ -74,6 +74,8 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
         web.addJavascriptInterface(new Bridge(), "Android");
+        // Liedtext offen: langes Drücken gehört der App (Übersetzung), Android soll keinen Text markieren
+        web.setOnLongClickListener(v -> noSelect);
 
         if (state != null) web.restoreState(state);
         else web.loadUrl("file:///android_asset/index.html");
@@ -124,10 +126,20 @@ public class MainActivity extends Activity {
     }
 
     /* ---------- Lautstärketasten steuern Volumio statt das Handy ---------- */
+    private volatile boolean groupMode = false;
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
             int dir = keyCode == KeyEvent.KEYCODE_VOLUME_UP ? 1 : -1;
+            // Ein Zimmer: Android-Balken, Tasten regeln diesen Volumio-Player (wie in Resono).
+            // Mehrere Zimmer zusammen: eigene Anzeige, weil alle Zimmer gemeinsam lauter/leiser werden.
+            android.media.session.MediaSession.Token t = RemoteService.TOKEN;
+            if (!groupMode && t != null) {
+                try {
+                    new android.media.session.MediaController(this, t).adjustVolume(dir, android.media.AudioManager.FLAG_SHOW_UI);
+                    return true;
+                } catch (Exception ignored) {}
+            }
             web.evaluateJavascript("window.volStep && volStep(" + dir + ")", null);
             return true;
         }
@@ -140,8 +152,35 @@ public class MainActivity extends Activity {
         return super.onKeyUp(keyCode, event);
     }
 
+    private boolean phoneAllowed() {
+        String p = Build.VERSION.SDK_INT >= 33 ? "android.permission.READ_MEDIA_AUDIO" : android.Manifest.permission.READ_EXTERNAL_STORAGE;
+        return checkSelfPermission(p) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(code, perms, res);
+        if (code == 7) { boolean ok = phoneAllowed(); web.evaluateJavascript("window.onPhonePerm && onPhonePerm(" + ok + ")", null); }
+    }
+
     /* ---------- Volumio-Geräte im Netz finden ---------- */
+    private volatile boolean noSelect;
     private class Bridge {
+        @JavascriptInterface
+        public void noSelect(boolean on) { noSelect = on; }
+
+        /* ---------- Musik vom Handy ---------- */
+        /** Liste für Quelle › Handy (Volumio-Format) oder "PERM", wenn die Erlaubnis für Musikdateien fehlt. */
+        @JavascriptInterface
+        public String phoneBrowse(String uri) {
+            if (!phoneAllowed()) return "PERM";
+            try { return PhoneMusic.get(MainActivity.this).browse(uri); } catch (Exception e) { return "[]"; }
+        }
+        @JavascriptInterface
+        public void phonePerm() {
+            runOnUiThread(() -> requestPermissions(new String[]{ Build.VERSION.SDK_INT >= 33
+                    ? "android.permission.READ_MEDIA_AUDIO" : android.Manifest.permission.READ_EXTERNAL_STORAGE }, 7));
+        }
         /** Kurzes Vibrieren: "on" = dazugenommen, "off" = herausgenommen/ausgeschaltet, "tick" = Ticken beim Halten */
         @JavascriptInterface
         public void haptic(String kind) {
@@ -151,6 +190,15 @@ public class MainActivity extends Activity {
                     c = "off".equals(kind) ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.CONFIRM;
                 web.performHapticFeedback(c, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
             });
+        }
+
+        @JavascriptInterface
+        public void setGroupMode(boolean on) { groupMode = on; }
+
+        @JavascriptInterface
+        public void setVolStep(int step) {
+            RemoteService.STEP = Math.max(1, step);
+            getSharedPreferences(RemoteService.PREFS, MODE_PRIVATE).edit().putInt("step", Math.max(1, step)).apply();
         }
 
         @JavascriptInterface

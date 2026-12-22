@@ -35,6 +35,10 @@ import java.net.URLEncoder;
  */
 public class RemoteService extends Service {
     static final String PREFS = "radio";
+    /** Für die App: Lautstärketasten an diese Sitzung geben (Android-Balken). */
+    static volatile android.media.session.MediaSession.Token TOKEN;
+    /** Schrittweite der Lautstärketasten (2, 5 oder 10), aus den Einstellungen der App. */
+    static volatile int STEP = 5;
     static final String ACTION_REFRESH = "de.lutor.radio.REFRESH";
     static final String ACTION_QUIT = "de.lutor.radio.QUIT";
     private static final String CHANNEL = "player";
@@ -71,6 +75,7 @@ public class RemoteService extends Service {
         bg = new Handler(thread.getLooper());
 
         session = new MediaSession(this, "Tubus");
+        TOKEN = session.getSessionToken();
         session.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() { command("play"); }
             @Override public void onPause() { command("pause"); }
@@ -86,7 +91,7 @@ public class RemoteService extends Service {
             @Override public void onSetVolumeTo(int v) { setCurrentVolume(v); bg.post(() -> call("commands/?cmd=volume&volume=" + v)); }
             @Override public void onAdjustVolume(int dir) {
                 if (dir == 0) return;
-                int v = Math.max(0, Math.min(100, getCurrentVolume() + dir * 5));
+                int v = Math.max(0, Math.min(100, getCurrentVolume() + dir * Math.max(1, STEP)));
                 setCurrentVolume(v);
                 bg.post(() -> call("commands/?cmd=volume&volume=" + v));
             }
@@ -112,6 +117,7 @@ public class RemoteService extends Service {
     private void loadPrefs() {
         SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
         host = p.getString("host", "");
+        STEP = p.getInt("step", STEP);
         room = p.getString("room", "");
     }
 
@@ -299,6 +305,7 @@ public class RemoteService extends Service {
 
     @Override
     public void onDestroy() {
+        TOKEN = null;
         bg.removeCallbacksAndMessages(null);
         thread.quitSafely();
         session.setActive(false);

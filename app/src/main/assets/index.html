@@ -519,7 +519,7 @@ html[data-theme="tube"] .ctl.main.playing{animation-name:pulseTube}
 .player.radio .ctl.pv,.player.radio .ctl.nx,.player.radio #c-random,.player.radio #c-repeat{display:none!important}
 /* Songtext auf dem Cover */
 .lyrics{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeIn .3s ease;cursor:pointer}
-.ly-lines{position:absolute;left:0;right:0;top:56px;bottom:100px;overflow-y:auto;scrollbar-width:none;padding:28% 36px 40% 24px;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 75%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 75%,transparent);scroll-behavior:smooth;overscroll-behavior:contain}
+.ly-lines{position:absolute;left:0;right:0;top:56px;bottom:100px;overflow-y:auto;scrollbar-width:none;padding:28% 36px 40% 24px;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 80%,transparent);scroll-behavior:smooth;overscroll-behavior:contain}
 .ly-lines::-webkit-scrollbar{display:none}
 .ly-lines p{margin:0 0 14px;font-size:21px;line-height:1.3;font-weight:600;color:rgba(255,255,255,.32);transition:color .3s,transform .3s;transform-origin:left center}
 .ly-lines p.on{color:#fff;transform:scale(1.04)}
@@ -533,7 +533,7 @@ html[data-theme="tube"] .ctl.main.playing{animation-name:pulseTube}
 .lyrics.hold{background:rgba(0,0,0,.82)}
 body:has(.player.full) .wrap .card:not(.player){visibility:hidden}
 /* ---------- Aufgeklappt (Fold, Tablet quer): links Cover, rechts Steuerung und Listen ---------- */
-.player.full.wide{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);padding:0!important;--lift:0px}
+.player.full.wide{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:0!important;--lift:0px}
 .player.full.wide .hero{grid-column:1;grid-row:1 / 3;height:100%;max-width:none;margin:0;position:relative;order:0}
 .player.full.wide .hero .cover{height:100%!important}
 .player.full.wide .hero::after{inset:0;height:auto;top:0;background:linear-gradient(to right,rgba(0,0,0,0) 72%,rgba(0,0,0,.85) 96%,#000)}
@@ -569,7 +569,7 @@ body:has(.player.full) .wrap .card:not(.player){visibility:hidden}
 .lk-info{min-width:0}
 .lk-info b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lk-info span{color:rgba(255,255,255,.65);font-size:13px}
-.lk-wave{width:100%;height:68px;display:block;margin:6px 0 0;cursor:pointer}
+.lk-wave{width:100%;max-width:100%;min-width:0;height:68px;display:block;margin:6px 0 0;cursor:pointer}
 .lk-ctl{display:flex;align-items:center;justify-content:center;gap:36px}
 .lk-b{width:50px;height:50px;padding:0;background:transparent!important;border:0!important;display:flex;align-items:center;justify-content:center}
 .lk-b svg{width:24px;height:24px;fill:#fff}
@@ -598,7 +598,7 @@ body:has(.player.full) .wrap .card:not(.player){visibility:hidden}
 .ring-off span{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)!important}
 .ring-off .ring circle{stroke:#fff}
 .player.radio #pos,.player.radio #dur{display:none}
-.pwave{flex:1;min-width:0;height:46px;display:block;cursor:pointer;touch-action:none}
+.pwave{flex:1;min-width:0;width:0;height:46px;display:block;cursor:pointer;touch-action:none}
 #progRow #seek{display:none!important}
 /* alt */
 .src-now{padding:12px;border-radius:var(--rad,12px);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
@@ -752,6 +752,85 @@ body:has(.player.full) .wrap .card:not(.player){visibility:hidden}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .del{width:44px;height:44px;background:transparent;color:var(--muted);font-size:18px}
 @media (min-width:760px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.grid .card{margin:0}}
+.player.full.wide>*{min-width:0}
+.player.full.fopen:not(.wide) .lyrics{visibility:hidden;opacity:0}
+.ly-alt{position:absolute;left:16px;top:14px;z-index:2;font:inherit;font-size:12px;padding:6px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);color:rgba(255,255,255,.75);cursor:pointer;white-space:nowrap}
+.lyrics,.lyrics *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button,.ctl{-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){outline:none}.ctl{border-radius:50%}.ctl:active,.player .ctl:active,.player.full .ctl:active,.player.full .ctl.main:active,.player.mini .ctl.main:active{background:rgba(255,255,255,.14)!important}
+.player.full:not(.wide) .hero{margin-top:28px}
+.player.full:not(.wide) .hero::before{content:'';position:absolute;left:0;right:0;top:-1px;height:26%;background:linear-gradient(#000,rgba(0,0,0,.55) 45%,rgba(0,0,0,0));pointer-events:none;z-index:1}
+.player.full.lift-drag{transition:none!important}
+.ctl.side#srcBtn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+
+.rb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:4px 2px 14px}
+.rb-tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
+.rb-tile .sq{width:100%;aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.rb-tile .sq img{width:100%;height:100%;object-fit:cover;background:#fff1}
+.rb-tile .sq svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.75}
+.rb-tile .sq .big{font-size:28px;line-height:1}
+.rb-tile .sq .fav{position:absolute;top:3px;right:5px;font-size:13px;color:var(--accent);text-shadow:0 1px 3px #000}
+.rb-tile .sq .now{position:absolute;bottom:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.rb-tile b{font-size:11.5px;font-weight:500;line-height:1.25;text-align:center;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.rb-tile:active .sq{transform:scale(.94)}
+.rb-tile.cat .sq{background:linear-gradient(145deg,hsla(var(--h),45%,42%,.85),hsla(var(--h),45%,22%,.85))}
+.rb-tile.cat .sq svg{opacity:.95;stroke:#fff}
+.rb-head{font-size:12px;opacity:.6;margin:6px 2px 8px;letter-spacing:.02em}
+.rb-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.rb-chips::-webkit-scrollbar{display:none}
+.rb-chip{all:unset;flex:none;padding:7px 12px;border-radius:16px;background:rgba(255,255,255,.08);font-size:12.5px;white-space:nowrap;cursor:pointer}
+.rb-chip.on{background:var(--accent);color:#111}
+.rb-tile.on .sq{box-shadow:inset 0 0 0 2px var(--accent)}
+.rb-more{all:unset;display:block;margin:2px auto 14px;padding:8px 16px;border-radius:18px;font-size:13px;background:rgba(255,255,255,.08);cursor:pointer}
+.rb-tile.on{background:none!important;box-shadow:none!important;color:inherit!important}.rb-tile.on .sq{outline:2px solid var(--accent);outline-offset:2px}.rb-tile.on b{color:var(--accent)}
+.rb-tile .sq svg[viewBox]{stroke-linecap:round;stroke-linejoin:round}
+.ph-all{margin:2px 2px 12px!important;background:var(--accent)!important;color:#111!important;font-weight:600}
+.q-grid{padding-top:6px}.rb-tile .sq .qnum{position:absolute;left:5px;top:4px;font-size:10px;opacity:.75;text-shadow:0 1px 3px #000}
+.rb-tile .sq .qact{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(0,0,0,.6)}
+.rb-tile .sq .qact button{all:unset;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
+.rb-tile .sq .lbl{font-size:13.5px;font-weight:600;text-align:center;padding:0 5px;line-height:1.2;word-break:normal;overflow-wrap:normal}.rb-tile.nolbl>b{visibility:hidden;height:0}
+.rb-tile.cat .sq{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important}
+.rb-tile.cat .sq svg{stroke:#fff!important;opacity:.9}
+.rb-tile .sq svg.rb-ic{width:40%;height:40%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.src-roots{padding-top:4px}.rb-tile.dim{opacity:.4}
+#pkList{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;align-content:start;padding:4px 4px 8px}
+.pk-row.tile{flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:0;background:none!important;border:0!important;box-shadow:none!important}
+.pk-row.tile .pk-dot{display:none}
+.pk-row.tile .pk-sq{position:relative;width:100%;aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:transform .15s}
+.pk-row.tile .pk-sq svg{width:42%;height:42%;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.pk-row.tile .pk-sq .now{position:absolute;bottom:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.pk-row.tile.sel .pk-sq{outline:2px solid var(--accent);outline-offset:2px}
+.pk-row.tile.sel .pk-info .n{color:var(--accent)}
+.pk-row.tile.hold .pk-sq{transform:scale(.93)}
+.pk-row.tile .pk-info{text-align:center}
+.pk-row.tile .pk-info .n{font-size:11.5px;font-weight:500;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+.pk-vols{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.pk-vline{display:flex;align-items:center;gap:14px;padding:10px 16px 6px 14px;border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.pk-vic{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06)}
+.pk-vic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.pk-vmid{flex:1;min-width:0}.pk-vtop{display:flex;justify-content:space-between;gap:8px}
+.pk-vname{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-vval{font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+.pk-vline .pk-vol{margin:0;height:44px;width:100%;-webkit-appearance:none;appearance:none;background:transparent}
+.pk-vline .pk-vol::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p,50%),rgba(255,255,255,.16) var(--p,50%))}
+.pk-vline .pk-vol::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.src-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.ss-tile{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 6px;border-radius:12px;cursor:pointer;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);font-size:12px;font-weight:500;min-width:0;-webkit-tap-highlight-color:transparent}
+.ss-tile svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+.ss-tile span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss-tile:active{transform:scale(.95)}.ss-tile.cur,.ss-tile.dim{opacity:.35;cursor:default}
+.rb-tile b{word-break:normal!important;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;font-size:min(11.5px,3.1vw)}
+.rb-tile .sq .lbl{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere;font-size:min(13.5px,3.6vw)}
+.rb-tile .sq .lbl.l2{font-size:min(11px,3vw)}.rb-tile .sq .lbl.l3{font-size:min(10px,2.8vw)}
+.pk-row.tile .pk-info .n{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;font-size:min(11.5px,3.1vw)}
+@media (max-width:380px){.ss-tile span{display:none}.ss-tile svg{width:19px;height:19px}.tabs button{min-width:0;padding:12px 4px;font-size:min(15px,4.3vw)}.row button,.row select,.row input{min-width:0}.row select{flex:1 1 100%}#alarmRoom,#alarmTime{grid-column:1/-1}}
+.home-old{display:none!important}
+.home-card,.home-timer{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:18px!important}
+.home-card .sec{margin:2px 0 10px}.home-card .rb-grid+.sec{margin-top:6px}.home-hint{text-align:center;margin-top:-4px}
+.home-timer button:not(.pri){background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important;border-radius:12px!important;color:#fff!important;font-weight:500}
+.home-timer button.on:not(.pri){box-shadow:inset 0 0 0 2px var(--accent)!important;color:var(--accent)!important;background:rgba(255,255,255,.06)!important}
+.home-timer select,.home-timer input{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:12px!important;color:#fff}
 </style>
 </head>
 <body>
@@ -768,7 +847,7 @@ body:has(.player.full) .wrap .card:not(.player){visibility:hidden}
       </div>
       <div class="hero">
         <div id="cover" class="cover empty" data-ph="♪"></div>
-        <div id="lyrics" class="lyrics" hidden><div id="lyLines" class="ly-lines"></div><div id="lyHint" class="ly-src"></div></div>
+        <div id="lyrics" class="lyrics" hidden><div id="lyLines" class="ly-lines"></div><div id="lyHint" class="ly-src"></div><button id="lyAlt" class="ly-alt" hidden>andere Fassung</button></div>
         <button class="pdown" onclick="setLevel(0)" aria-label="Player verkleinern"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button>
         <button id="moreBtn" class="pmore" onclick="toggleMore(event)" aria-label="Mehr" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg></button>
       </div>
@@ -964,8 +1043,6 @@ body:has(.player.full) .wrap .card:not(.player){visibility:hidden}
     <div id="setDevs"></div>
     <button class="sp-row" onclick="setAddView()"><svg><use href="#i-plus"/></svg><span class="t"><b>Gerät hinzufügen</b></span></button>
     <div class="sp-sep"></div>
-    <div id="setLock" class="al-fade" role="switch" tabindex="0"><span class="pk-dot"></span><div class="t"><b>Tubus auf dem Sperrbildschirm</b><small>1 Sek. halten · tanzende Glühwellen, wenn der Bildschirm angeht</small></div></div>
-    <button class="sp-row" onclick="openLock()"><svg><use href="#i-phone"/></svg><span class="t"><b>Vorschau zeigen</b><small>nach oben wischen zum Schließen</small></span></button>
     <div class="sp-sep"></div>
     <div class="sp-lbl">Lautstärketasten am Handy</div>
     <div class="sl-chips" id="stepBtns"><button data-s="2">2 Schritte</button><button data-s="5">5 Schritte</button><button data-s="10">10 Schritte</button></div>
@@ -1203,6 +1280,12 @@ let group = store.get('group', []);
 const groupHosts = () => { const g = group.filter(h => devs.some(d => d.host === h)); return g.includes(host) && g.length > 1 ? g : [host] };
 const GROUP_CMDS = ['toggle','play','pause','stop','next','prev','seek','random','repeat','playplaylist','clearQueue'];
 function cmd(c, extra=''){
+  if(phIs(lastState) && c === 'toggle') c = lastState.status === 'play' ? 'pause' : 'play';
+  if(phIs(lastState) && !phQ(lastState.uri, 'ns')){   // Handy-Musik: Spulen und Weiterspielen = ab der Stelle neu starten
+    if(c === 'seek'){ const m = extra.match(/position=(\d+)/); if(m) return phSeek(Number(m[1])) }
+    if(c === 'play' && lastState.status !== 'play' && phClock && phClock.ms > 1500) return phSeek(Math.round(phClock.ms / 1000));
+  }
+  if(c === 'toggle') c = lastState && lastState.status === 'play' ? 'pause' : 'play';
   const hosts = GROUP_CMDS.includes(c) ? groupHosts() : [host];
   Promise.allSettled(hosts.map(h => api('commands/?cmd=' + c + extra, undefined, h))).then(r => { if(r[0].status === 'rejected' && hosts.length === 1) offline(); poll() });
 }
@@ -1240,7 +1323,33 @@ let lastState = {}, seekDragging = false, seekBaseMs = 0, seekAt = 0;
 const fmt = sec => { sec = Math.max(0, Math.floor(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, x = String(sec % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2,'0')}:${x}` : `${m}:${x}` };
 const SOURCES = { airplay_emulation:'AirPlay', shairport:'AirPlay', airplay:'AirPlay', spop:'Spotify Connect', 'spotify-connect':'Spotify Connect', volspotconnect2:'Spotify Connect', spotify:'Spotify', upnp:'UPnP', bluetooth:'Bluetooth', tidal:'Tidal', qobuz:'Qobuz', webradio:'Webradio' };
 
+const PH_RE = /:47811\/[^/]+\/m\/\d+/;
+let phClock = null;
+const phIs = st => !!(st && PH_RE.test(st.uri || ''));
+const phQ = (u, k) => { const m = String(u || '').match(new RegExp('[?&]' + k + '=(\\d+)')); return m ? Number(m[1]) : 0 };
+const phBase = u => String(u || '').replace(/&t=\d+/, '');
+const phAt = (u, sec) => phBase(u) + (sec > 0 ? '&t=' + Math.round(sec) : '');
+function phFix(st){
+  if(!phIs(st)){ phClock = null; return st }
+  const now = Date.now(), play = st.status === 'play';
+  if(!phClock || phClock.uri !== st.uri) phClock = { uri: st.uri, ms: phQ(st.uri, 't') * 1000, at: now, play };
+  else { if(phClock.play) phClock.ms += now - phClock.at; phClock.at = now; phClock.play = play }
+  const dur = phQ(st.uri, 'd') || Number(st.duration) || 0;
+  if(dur && phClock.ms > dur * 1000) phClock.ms = dur * 1000;
+  return Object.assign({}, st, { service:'phone', trackType:'phone', duration: dur, seek: Math.round(phClock.ms) });
+}
+async function phSeek(sec){
+  const cur = phBase(lastState.uri);
+  const q = await api('getQueue').catch(() => null), list = (q && (q.queue || q)) || [];
+  const i = list.findIndex(x => phBase(x.uri) === cur); if(i < 0) return;
+  const items = list.map((x, k) => ({ service:'webradio', type:'song', uri: k === i ? phAt(x.uri, sec) : phBase(x.uri),
+    title: x.title || x.name, name: x.name || x.title, artist: x.artist, album: x.album, albumart: x.albumart }));
+  phClock = { uri: items[i].uri, ms: sec * 1000, at: Date.now(), play: true };
+  seekBaseMs = sec * 1000; seekAt = Date.now();
+  gPost('replaceAndPlay', { list: items, index: i }).then(poll).catch(offline);
+}
 function showState(st){
+  st = phFix(st);
   const prevUri = lastState && lastState.uri;
   lastState = st;
   if(lyOpen && st.uri !== prevUri) loadLyrics();
@@ -1260,7 +1369,10 @@ function showState(st){
   $('progRow').hidden = !(dur > 0) && !(st.service === 'webradio' || st.trackType === 'webradio');   // Radio: nur ruhige Wellen, ohne Zeiten und Punkt
   $('seek').max = dur;
   $('dur').textContent = fmt(dur);
-  seekBaseMs = Number(st.seek) || 0; seekAt = Date.now();
+  { const nb = Number(st.seek) || 0, est = seekBaseMs + (Date.now() - seekAt);
+    const keep = st.status === 'play' && window._seekPlay && window._seekUri === st.uri && Math.abs(nb - est) < 1200;
+    if(!keep){ seekBaseMs = nb; seekAt = Date.now() }
+    window._seekPlay = st.status === 'play'; window._seekUri = st.uri }
   tickSeek();
 }
 function tickSeek(){
@@ -1413,9 +1525,11 @@ window.tubusBack = () => {
   for(const id of ['setPane','infoPane','sleepPane','alarmPane','devPane']) if(!$(id).hidden){ closePane(id, true); return true }
   if(!$('moreMenu').hidden){ $('moreMenu').hidden = true; return true }
   if(drawer === 'src') return srcBack();
+  if(drawer === 'queue'){ openSource(); if(srcFolder) srcOpenFolder(); return true }   // Zurück aus der Wiedergabeliste → zum Album/Ordner
   if(drawer){ closeDrawer(); return true }
   if(openTile){ toggleTile(openTile); return true }
   if(!$('picker').hidden){ closePicker(); return true }
+  if(level === 0 && tab === 'music' && musicStack.length > 1){ musicBack(); return true }
   if(level === 2){ setLevel(1); return true }
   return false;
 };
@@ -1445,8 +1559,9 @@ function swipeTo(d){
 }
 const drag = { y0:null, x0:0, inList:false, moved:false };
 function dragStart(y, x, t){
-  if(t.closest('input,select,button')){ drag.y0 = null; return }
+  if(t.closest('input,select,button')){ drag.y0 = null; drag.moved = false; return }   // sonst schluckt der Klick-Filter den ersten Tipp nach einem Wischen
   drag.y0 = y; drag.x0 = x; drag.moved = false;
+  drag.inDrawer = !!t.closest('#drawer .dbody');
   drag.inList = !!t.closest('#queue') && $('queue').scrollTop > 0;
   const fb = t.closest('.fbody, .dbody, #pkList, #queue');
   if(fb && fb.scrollHeight > fb.clientHeight + 2){ drag.y0 = null; return }
@@ -1455,6 +1570,13 @@ function dragMove(y){
   if(drag.y0 === null) return;
   const dy = y - drag.y0, p = $('player'), sh = $('qsheet');
   if(Math.abs(dy) > 8) drag.moved = true;
+  // Finger zieht die Liste mit: hoch = Wiedergabeliste ausrollen, runter = Liste einrollen
+  if(level >= 1 && p.classList.contains('full') && !p.classList.contains('wide') && !openTile){
+    if(!drag.live && !drawer && dy < -12){ drag.live = 'open'; p.classList.add('lift-drag'); openDrawer('queue'); p.style.setProperty('--lift', '0px') }
+    else if(!drag.live && drawer && dy > 12 && !drag.inDrawer){ drag.live = 'close'; drag.L0 = parseFloat(p.dataset.lift || '0'); p.classList.add('lift-drag') }
+    if(drag.live === 'open'){ const L = parseFloat(p.dataset.lift || '0'); p.style.setProperty('--lift', Math.max(0, Math.min(L, -dy - 12)) + 'px'); return }
+    if(drag.live === 'close'){ p.style.setProperty('--lift', Math.max(0, drag.L0 - (dy - 12)) + 'px'); return }
+  }
   if(level >= 1 && dy > 0 && !drawer && !openTile) p.style.transform = `translateY(${dy * 0.15}px)`;
   else if(level >= 1 && dy < 0 && !drawer && !openTile) p.style.transform = `translateY(${dy * 0.15}px)`;
   else if(level === 0 && dy < 0) p.style.transform = `translateY(${dy * 0.4}px)`;
@@ -1464,12 +1586,22 @@ function dragEnd(y, x){
   const dy = y - drag.y0, dx = x - drag.x0, p = $('player'), sh = $('qsheet');
   drag.y0 = null;
   p.style.transform = ''; sh.style.transform = ''; sh.style.transition = '';
+  if(drag.live){
+    const mode = drag.live; drag.live = false; p.classList.remove('lift-drag');
+    const L = parseFloat(p.dataset.lift || '0');
+    if(mode === 'open'){ if(-dy > 45 || L === 0) p.style.setProperty('--lift', L + 'px'); else closeDrawer() }
+    else { if(dy > Math.max(45, drag.L0 * 0.3)) closeDrawer(); else p.style.setProperty('--lift', drag.L0 + 'px') }
+    return;
+  }
+  if(drag.inDrawer && dy > 0) return;   // in der Liste nach unten = nur scrollen
   if(Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.3) swipeTo(dy < 0 ? 'up' : 'down', drag.inList);
 }
 const pl = $('player');
-pl.addEventListener('touchstart', e => dragStart(e.touches[0].clientY, e.touches[0].clientX, e.target), { passive:true });
-pl.addEventListener('touchmove', e => dragMove(e.touches[0].clientY), { passive:true });
-pl.addEventListener('touchend', e => dragEnd(e.changedTouches[0].clientY, e.changedTouches[0].clientX), { passive:true });
+pl.addEventListener('touchstart', e => { plLast = null; dragStart(e.touches[0].clientY, e.touches[0].clientX, e.target) }, { passive:true });
+let plLast = null;
+pl.addEventListener('touchmove', e => { plLast = e.touches[0]; dragMove(e.touches[0].clientY) }, { passive:true });
+pl.addEventListener('touchcancel', () => { if(plLast) dragEnd(plLast.clientY, plLast.clientX); plLast = null }, { passive:true });
+pl.addEventListener('touchend', e => { plLast = null; dragEnd(e.changedTouches[0].clientY, e.changedTouches[0].clientX) }, { passive:true });
 pl.addEventListener('pointerdown', e => {
   if(e.pointerType !== 'mouse' || e.button !== 0) return;
   dragStart(e.clientY, e.clientX, e.target); drag.captured = false;
@@ -1481,7 +1613,7 @@ pl.addEventListener('pointermove', e => {
   dragMove(e.clientY);
 });
 pl.addEventListener('pointerup', e => { if(e.pointerType === 'mouse') dragEnd(e.clientY, e.clientX) });
-pl.addEventListener('pointercancel', () => { drag.y0 = null; pl.style.transform = ''; $('qsheet').style.transform = ''; $('qsheet').style.transition = '' });
+pl.addEventListener('pointercancel', e => { if(e.pointerType !== 'mouse') return; drag.y0 = null; pl.style.transform = ''; $('qsheet').style.transform = ''; $('qsheet').style.transition = '' });
 // Nach dem Ziehen keinen versehentlichen Klick auslösen (z. B. auf ein Lied)
 pl.addEventListener('click', e => { if(drag.moved){ drag.moved = false; e.stopPropagation(); e.preventDefault() } }, true);
 // Mausrad
@@ -1612,22 +1744,37 @@ async function loadQueue(){
     const data = await api('getQueue');
     const items = data.queue || [];
     const keep = q.scrollTop, first = !q.children.length || q.querySelector('.empty');
+    const sig = JSON.stringify(items.map(it => [it.uri, it.name || it.title, it.artist])) + '|' + lastState.position;
+    if(!first && q.dataset.sig === sig) return;
+    q.dataset.sig = sig;
     q.innerHTML = '';
     if(!items.length){ q.append(el('div', {className:'empty', textContent:'Die Wiedergabeliste ist leer.'})); return }
+    const grid = el('div', {className:'rb-grid q-grid'}); q.append(grid);
     items.forEach((it, i) => {
-      const row = el('div', {className:'st' + (i === lastState.position ? ' cur' : '')});
-      row.style.setProperty('--i', Math.min(i, 12));
-      const info = el('div', {className:'info', onclick:() => { api('commands/?cmd=play&N=' + i).then(() => { poll(); setTimeout(loadQueue, 400) }) }});
-      info.append(el('div', {className:'n', textContent: it.name || it.title || it.uri}), el('div', {className:'d', textContent:[it.artist, it.album].filter(Boolean).join(' · ')}));
-      const up = el('button', {className:'fav', textContent:'↑', ariaLabel:'Nach oben', onclick:() => queueOp('moveQueue', { from:i, to:i - 1 })});
-      up.disabled = i === 0; if(i === 0) up.style.opacity = .3;
-      const rm = el('button', {className:'del', textContent:'✕', ariaLabel:'Entfernen', onclick:() => queueOp('removeFromQueue', { value:i })});
-      row.append(el('div', {className:'num', textContent: i + 1}), info, up, rm);
-      q.append(row);
+      const cur = i === lastState.position, label = it.name || it.title || it.uri;
+      let art = it.albumart || ''; if(art && art.startsWith('/')) art = host + art;
+      let img = null;
+      if(art){ img = el('img', {src: art, alt:'', loading:'lazy'}); img.onerror = () => { const s = img.parentNode; img.remove(); if(s) s.insertAdjacentHTML('afterbegin', '<svg><use href="#i-note"/></svg>') } }
+      if(!img){ img = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); img.innerHTML = '<use href="#i-note"/>' }
+      const badges = [el('span', {className:'qnum', textContent: i + 1})]; if(cur) badges.push(el('span', {className:'now'}));
+      let held = false, tmr = 0;
+      const t = rbTile(label, img, () => { if(held){ held = false; return } api('commands/?cmd=play&N=' + i).then(() => { poll(); setTimeout(loadQueue, 400) }) }, { badges, on: cur });
+      if(it.artist) t.title = it.artist;
+      t.addEventListener('pointerdown', () => { held = false; clearTimeout(tmr); tmr = setTimeout(() => {
+        held = true; try{ haptic('tick') }catch(e){}
+        const sq = t.querySelector('.sq'); if(sq.querySelector('.qact')) return;
+        const act = el('span', {className:'qact'});
+        if(i > 0) act.append(el('button', {textContent:'↑', ariaLabel:'Nach vorne', onclick:e => { e.stopPropagation(); queueOp('moveQueue', { from:i, to:i - 1 }) }}));
+        act.append(el('button', {textContent:'✕', ariaLabel:'Entfernen', onclick:e => { e.stopPropagation(); queueOp('removeFromQueue', { value:i }) }}));
+        sq.append(act);
+      }, 550) });
+      ['pointerup','pointercancel','pointerleave'].forEach(ev => t.addEventListener(ev, () => clearTimeout(tmr)));
+      t.addEventListener('contextmenu', e => e.preventDefault());
+      grid.append(t);
     });
     // beim Öffnen zum laufenden Titel scrollen, sonst Position halten
     const box = q.closest('.dbody');
-    if(box){ const c = q.querySelector('.st.cur'); if(first && c) requestAnimationFrame(() => { box.scrollTop = Math.max(0, c.offsetTop - box.offsetTop - 40) }) }
+    if(box){ const c = q.querySelector('.rb-tile.on'); if(first && c) requestAnimationFrame(() => { box.scrollTop = Math.max(0, c.offsetTop - box.offsetTop - 40) }) }
   }catch(e){ q.innerHTML = '<div class="empty">Wiedergabeliste nicht erreichbar.</div>' }
 }
 async function queueOp(ev, data){
@@ -1871,23 +2018,28 @@ let lyOpen = false, lyData = null, lyKey = '', lyLast = -1;
 const lyCache = {};
 const isRadio = st => st && (st.service === 'webradio' || st.trackType === 'webradio');
 function toggleLyrics(){
-  if(lyOpen){ lyOpen = false; $('lyrics').hidden = true; return }
+  if(lyOpen){ lyOpen = false; $('lyrics').hidden = true; try{ Android.noSelect(false) }catch(e){} return }
   if(isRadio(lastState) || !lastState.title) return;
-  lyOpen = true; $('lyrics').hidden = false; loadLyrics();
+  lyOpen = true; $('lyrics').hidden = false; try{ Android.noSelect(true) }catch(e){} loadLyrics();
 }
 async function loadLyrics(){
   const st = lastState;
-  if(isRadio(st) || !st.title){ lyOpen = false; $('lyrics').hidden = true; return }
+  if(isRadio(st) || !st.title){ lyOpen = false; $('lyrics').hidden = true; try{ Android.noSelect(false) }catch(e){} return }
   const key = [st.artist, st.title, st.album].join('|');
   lyKey = key; lyLast = -1;
   const box = $('lyLines'); box.className = 'ly-lines'; box.innerHTML = '<p class="ly-note">Songtext wird gesucht …</p>'; $('lyHint').textContent = '';
   let d = lyCache[key];
+  const pick = store.get('lyPick:' + key, null);
+  if(d === undefined && pick){ d = await fetch('https://lrclib.net/api/get/' + pick).then(r => r.ok ? r.json() : null).catch(() => null) || undefined; if(d) lyCache[key] = d }
   if(d === undefined){
     const q = new URLSearchParams({ artist_name: st.artist || '', track_name: st.title || '' });
     if(st.album) q.set('album_name', st.album);
     if(st.duration) q.set('duration', Math.round(st.duration));
     d = await fetch('https://lrclib.net/api/get?' + q).then(r => r.ok ? r.json() : null).catch(() => null);
-    if(!d){ d = await fetch('https://lrclib.net/api/search?' + new URLSearchParams({ track_name: st.title, artist_name: st.artist || '' })).then(r => r.ok ? r.json() : []).then(a => a && a[0] || null).catch(() => null) }
+    if(!d){ d = await fetch('https://lrclib.net/api/search?' + new URLSearchParams({ track_name: st.title, artist_name: st.artist || '' })).then(r => r.ok ? r.json() : []).then(a => {
+      a = (a || []).filter(x => x && (x.syncedLyrics || x.plainLyrics)); const dur = Number(st.duration) || 0;
+      a.sort((x, y) => (!!y.syncedLyrics - !!x.syncedLyrics) || (dur ? Math.abs((x.duration || 0) - dur) - Math.abs((y.duration || 0) - dur) : 0));
+      return a[0] || null }).catch(() => null) }
     lyCache[key] = d;
   }
   if(lyKey !== key) return;
@@ -1897,6 +2049,7 @@ async function loadLyrics(){
   if(!lyData.synced) box.classList.add('plain');
   lyData.lines.forEach(l => box.append(el('p', {textContent: l.text || '♪'})));
   box.scrollTop = 0; lyTick(); applyTranslation();
+  $('lyAlt').hidden = !lyData.synced; lyAltNote();
 }
 // Übersetzung: in der App über Google ML Kit (auf dem Handy), in der Demo nachgestellt
 let lyTrans = store.get('lyTrans', false), lyTr = null, trSeq = 0;
@@ -1910,18 +2063,18 @@ function translateLines(lines){
 async function applyTranslation(){
   const box = $('lyLines'); box.querySelectorAll('small').forEach(x => x.remove());
   if(!lyData){ lyHint(); return }
-  if(!lyTrans){ lyHint(); return }
+  if(!lyTrans){ lyHint(); lyLast = -1; lyTick(); return }
   const key = lyKey;
   $('lyHint').textContent = 'übersetze …';
   const tr = await translateLines(lyData.lines.map(l => l.text));
   if(key !== lyKey) return;
   lyTr = tr;
   if(tr === undefined){ $('lyHint').textContent = 'Übersetzung gibt es nur in der Tubus-App'; return }
-  if(tr === null){ $('lyHint').textContent = 'Songtext ist schon auf Deutsch · 1 Sek. halten: Übersetzung aus'; return }
+  if(tr === null){ $('lyHint').textContent = 'Songtext ist schon auf Deutsch · lang drücken: Übersetzung aus'; return }
   [...box.children].forEach((p, i) => { const t = tr[i]; if(t && t !== lyData.lines[i].text) p.append(el('small', {textContent:t})) });
   lyHint(); lyLast = -1; lyTick();
 }
-function lyHint(){ $('lyHint').textContent = lyData ? (lyTrans ? '1 Sek. halten: Übersetzung aus' : '1 Sek. halten: Übersetzung') : '' }
+function lyHint(){ $('lyHint').textContent = lyData ? (lyTrans ? 'lang drücken: Übersetzung aus' : 'lang drücken: Übersetzung') : '' }
 function parseLyrics(d){
   if(!d) return null;
   if(d.syncedLyrics){
@@ -1943,12 +2096,29 @@ function lyTick(){
   lyLast = i;
   const box = $('lyLines'), ps = box.children;
   [...ps].forEach((p, k) => p.classList.toggle('on', k === i));
-  const p = ps[Math.max(0, i)]; if(p) box.scrollTop = p.offsetTop - box.clientHeight * 0.38;
+  const p = ps[Math.max(0, i)]; if(p) box.scrollTop = p.offsetTop - box.clientHeight * 0.2;
 }
 setInterval(lyTick, 300);
-holdPress($('lyrics'), () => toggleLyrics(), () => { lyTrans = !lyTrans; store.set('lyTrans', lyTrans); haptic(lyTrans ? 'on' : 'off'); applyTranslation() });
+(function(){
+  const box = $('lyrics'); let t = 0, x0 = 0, y0 = 0, long = false, touch = false;
+  const longPress = () => { clearTimeout(t); t = 0; long = true; window._lyLongAt = Date.now(); box.classList.remove('hold'); lyTrans = !lyTrans; store.set('lyTrans', lyTrans); haptic(lyTrans ? 'on' : 'off'); applyTranslation() };
+  let t0 = 0;
+  const start = (x, y) => { long = false; x0 = x; y0 = y; t0 = Date.now(); box.classList.add('hold'); clearTimeout(t); t = setTimeout(longPress, 500) };
+  const move = (x, y) => { if(t && Math.hypot(x - x0, y - y0) > 12){ clearTimeout(t); t = 0; box.classList.remove('hold') } };
+  const end = () => { const wasTap = !!t; clearTimeout(t); t = 0; box.classList.remove('hold'); if(wasTap && !long){ window._lyLongAt = Date.now(); toggleLyrics() } };
+  box.addEventListener('touchstart', e => { if(e.target.closest('#lyAlt')) return; touch = true; const p = e.touches[0]; start(p.clientX, p.clientY) }, { passive:true });
+  box.addEventListener('touchmove', e => { const p = e.touches[0]; move(p.clientX, p.clientY) }, { passive:true });
+  box.addEventListener('touchend', e => { if(e.target.closest('#lyAlt')) return; end() });
+  // Android meldet langes Drücken selbst (dann kommt touchcancel nach ca. 0,5 s): das ist unser Halten
+  box.addEventListener('touchcancel', () => { const held = t && Date.now() - t0 > 350; clearTimeout(t); t = 0; box.classList.remove('hold'); if(held) longPress() });
+  // Maus (Demo im Browser)
+  box.addEventListener('mousedown', e => { if(touch || e.button || e.target.closest('#lyAlt')) return; start(e.clientX, e.clientY) });
+  box.addEventListener('mousemove', e => { if(!touch) move(e.clientX, e.clientY) });
+  box.addEventListener('mouseup', e => { if(touch || e.target.closest('#lyAlt')) return; end() });
+  box.addEventListener('contextmenu', e => e.preventDefault());
+})();
 $('lyrics').addEventListener('click', e => e.stopPropagation());
-$('cover').addEventListener('click', () => toggleLyrics());
+$('cover').addEventListener('click', () => { if(Date.now() - (window._lyLongAt || 0) < 1500) return; toggleLyrics() });
 
 /* ---------- Breiter Bildschirm erkennen ---------- */
 new ResizeObserver(() => {
@@ -1977,7 +2147,7 @@ new ResizeObserver(() => {
   const end = (x, y) => {
     if(x0 === null) return;
     const dx = x - x0, dy = Math.abs(y - y0); x0 = null;
-    if(Math.abs(dx) < 70 || dy > Math.abs(dx) * 0.6 || Date.now() - t0 > 900) return;
+    if(Math.abs(dx) < 60 || dy > Math.abs(dx) * 0.8 || Date.now() - t0 > 1200) return;
     const busy = drawer === 'src' || ['moreMenu','devPane','setPane','infoPane','sleepPane','alarmPane'].some(id => !$(id).hidden) || !$('modal').hidden;
     if(!busy && onCover){
       swallow = true; setTimeout(() => swallow = false, 400);
@@ -1986,6 +2156,8 @@ new ResizeObserver(() => {
       return;
     }
     if(dx < 0) return;
+    if(drawer === 'queue' && !$('picker').hidden === false){ swallow = true; setTimeout(() => swallow = false, 400); haptic('tick'); openSource(); if(srcFolder) srcOpenFolder(); return }
+    if(!busy && level === 0 && tab === 'music' && musicStack.length > 1){ swallow = true; setTimeout(() => swallow = false, 400); musicBack(); haptic('tick'); return }
     if(!busy || !$('modal').hidden) return;
     swallow = true; setTimeout(() => swallow = false, 400);
     tubusBack(); haptic('tick');
@@ -2001,7 +2173,7 @@ new ResizeObserver(() => {
 })();
 
 /* ---------- Drei Punkte: Einstellungen und Info ---------- */
-const APP_VERSION = '0.9';
+const APP_VERSION = '0.17';
 // ⋮ öffnet das Menü über das ganze Handy; Unterseiten liegen darüber
 function toggleMore(e){
   e.stopPropagation();
@@ -2066,17 +2238,23 @@ function openSource(){
   const d = describeSource(lastState);
   $('srcNow').textContent = d.text.replace(/^[^\wÄÖÜäöü]+\s*/, ''); srcFolder = d.folder;
   $('srcFolder').hidden = !srcFolder;
+  if(phStack.length){ const v = phStack[phStack.length - 1]; srcStack = [{ uri:'ph', title:'Handy' }]; hdProbe(); srcStripOn = true;
+    phRender().then(() => { if(phStack[phStack.length - 1] === v) $('dSrc').scrollTop = v.scroll || 0 }); return }
+  if(rbStack.length){ const v = rbStack[rbStack.length - 1]; srcStack = [{ uri:'rb', title:'Radio' }]; hdProbe(); srcStripOn = true;
+    rbRender().then(() => { if(rbStack[rbStack.length - 1] === v) $('dSrc').scrollTop = v.scroll || 0 }); return }
   srcHome(); hdProbe();
 }
 function closeSource(){ if(drawer === 'src') closeDrawer() }
 function srcHome(){
-  srcStack = []; $('srcSearch').hidden = false;
+  srcStack = []; srcStripOn = false; for(const k in srcSaved) delete srcSaved[k]; $('srcSearch').hidden = false;
   $('srcHome').hidden = false; $('srcList').hidden = true;
   $('dTitle').textContent = 'Quelle';
   renderSrcTree();
 }
 // Zurück (Wischen nach rechts): Suche verlassen, sonst zuletzt aufgeklappten Ordner zuklappen, sonst einrollen
 function srcBack(){
+  if(srcStack[0] && srcStack[0].uri === 'rb') return rbBack();
+  if(srcStack[0] && srcStack[0].uri === 'ph') return phBack();
   if(srcStack.length){ $('srcQ').value = ''; srcHome(); return true }
   while(srcOrder.length){ const k = srcOrder.pop(); if(srcOpen.has(k)){ srcCollapse(k); renderSrcTree(); return true } }
   closeDrawer(); return true;
@@ -2096,9 +2274,10 @@ const ROOTS = () => [
   { key:'hd', kind:'hd', icon:'nas', title:'Festplatte', sub: hdInfo ? hdInfo.sub : 'NAS' },
   { key:'radio', kind:'radio', icon:'radio', title:'Radio', sub:'Favoriten · Suche' },
   { key:'playlists', kind:'folder', uri:'playlists', icon:'list', title:'Playlists', sub:'von Volumio' },
-  { key:'phone', kind:'phone', icon:'phone', title:'Handy', sub:'kommt später', dim:true }
+  PHONE_OK ? { key:'phone', kind:'folder', uri:'phone', icon:'phone', title:'Handy', sub:'Musik auf diesem Handy' }
+            : { key:'phone', kind:'phone', icon:'phone', title:'Handy', sub:'kommt später', dim:true }
 ];
-const browseItems = uri => api('browse?uri=' + encodeURIComponent(uri)).then(d => ((d.navigation && d.navigation.lists) || []).flatMap(l => l.items || []));
+const browseItems = uri => uri === 'phone' || uri.startsWith('phone/') ? phoneItems(uri) : api('browse?uri=' + encodeURIComponent(uri)).then(d => ((d.navigation && d.navigation.lists) || []).flatMap(l => l.items || []));
 // Festplatte: nur Quellen zeigen, in denen Musik liegt; gibt es nur eine, wird sie übersprungen
 async function hdProbe(){
   try{
@@ -2115,10 +2294,11 @@ async function srcLoadKids(node){
   if(node.kind === 'hd'){ srcKids.set('hd', { loading:true }); await hdProbe(); return }
   srcKids.set(node.key, { loading:true });
   try{ srcKids.set(node.key, { items: await browseItems(node.uri) }) }
-  catch(e){ srcKids.set(node.key, { items:[], error:true }) }
+  catch(e){ srcKids.set(node.key, { items:[], error:true, perm: e && e.message === 'perm' }) }
 }
 function srcCollapse(k){ for(const x of [...srcOpen]) if(x === k || x.startsWith(k + '/')) srcOpen.delete(x); if(k === 'hd') for(const x of [...srcOpen]) if(x.startsWith('music-library')) srcOpen.delete(x) }
 async function srcToggle(node){
+  if(node.key === 'phone' && node.kind === 'folder' && !node.dim) return phOpen(node);
   if(node.kind === 'phone'){ node.sub = 'Musik vom Handy kommt in einer späteren Version'; renderSrcTree(); return }
   if(srcOpen.has(node.key)){ srcCollapse(node.key); renderSrcTree(); return }
   srcOpen.add(node.key); srcOrder.push(node.key);
@@ -2127,6 +2307,7 @@ async function srcToggle(node){
 }
 function renderSrcTree(focusKey){
   if(srcStack.length){ srcRenderSearch(); return }
+  return srcRootTiles();
   const box = $('srcTree'), keep = $('dSrc').scrollTop;
   box.innerHTML = '';
   ROOTS().forEach(n => renderNode(box, n));
@@ -2151,7 +2332,8 @@ function renderNode(box, node){
   if(!open) return;
   const kids = el('div', {className:'tree-kids'}); box.append(kids);
   if(node.kind === 'radio'){
-    kids.append(srcRow('search', 'Sender suchen', 'weltweit über radio-browser.info', () => { srcTab = 'radio'; $('srcQ').focus() }));
+    kids.append(rbHomeGrid());
+    kids.append(el('div', {className:'rb-head', textContent:'Favoriten · Kachel halten = Favorit merken'}));
     const radios = favs.filter(f => f.kind !== 'music');
     if(!radios.length) kids.append(el('div', {className:'sp-note', textContent:'Noch keine Radio-Favoriten.'}));
     radios.forEach(f => kids.append(srcStationRow(f, now)));
@@ -2159,7 +2341,7 @@ function renderNode(box, node){
   }
   const st = srcKids.get(node.key);
   if(!st || st.loading){ kids.append(el('div', {className:'sp-note', textContent:'lade …'})); return }
-  if(st.error){ kids.append(el('div', {className:'sp-note', textContent:'Nicht erreichbar.'})); return }
+  if(st.error){ kids.append(el('div', {className:'sp-note', textContent: st.perm ? 'Tubus braucht die Erlaubnis für Musik auf dem Handy – bitte im Fenster erlauben.' : 'Nicht erreichbar.'})); return }
   if(!st.items.length){ kids.append(el('div', {className:'sp-note', textContent:'Hier ist nichts.'})); return }
   renderItems(kids, st.items, node);
 }
@@ -2193,12 +2375,13 @@ async function srcOpenFolder(){
 }
 function srcPlay(list, index, parent){
   gPost('replaceAndPlay', { list, index }).then(poll).catch(offline);
-  if(parent && parent.uri) addRecent(parent.uri.startsWith('playlists/')
+  if(parent && parent.uri && !String(parent.uri).startsWith('phone')) addRecent(parent.uri.startsWith('playlists/')
     ? { id:'m:' + parent.uri, kind:'music', name: parent.title, info:'Playlist', item:{ service:'mpd', type:'playlist', uri: parent.uri, title: parent.title } }
     : { id:'m:' + parent.uri, kind:'music', name: parent.title, info:'Ordner', item:{ service:'mpd', type:'folder', uri: parent.uri, title: parent.title } });
   closeSource();
 }
 function srcShowList(){
+  setTimeout(renderSrcStrip, 0);
   $('srcHome').hidden = true; $('srcList').hidden = false; $('srcSearch').hidden = false;
   $('dTitle').textContent = 'Suche'; $('srcCrumb').hidden = true;
   requestAnimationFrame(fitDrawer);
@@ -2213,6 +2396,7 @@ $('srcQ').addEventListener('input', e => {
   if(q.length >= 2) srcQTimer = setTimeout(() => srcSearch(q), 600);
 });
 async function srcSearch(q){
+  rbStack = []; phStack = [];
   q = String(q).trim(); if(!q) return;
   srcStack = [{ uri:'search', title:'Suche' }];
   srcShowList(); $('srcItems').dataset.q = q;
@@ -2227,6 +2411,8 @@ async function srcSearch(q){
   srcRenderSearch();
 }
 function srcRenderSearch(){
+  if(srcStack[0] && srcStack[0].uri === 'rb') return rbRender();
+  if(srcStack[0] && srcStack[0].uri === 'ph') return phRender();
   srcShowList(); srcRenderSearch.live = true;
   const box = $('srcItems'); box.innerHTML = '';
   const tabs = el('div', {className:'sp-tabs'});
@@ -2245,6 +2431,242 @@ function srcRenderSearch(){
     (srcTab === 'all' ? radio.slice(0, 8) : radio).forEach(st => box.append(srcStationRow(st, now)));
   }
 }
+/* ---------- Radio entdecken (Kacheln + kombinierbare Filter) ---------- */
+let rbStack = [];
+const RB_GENRES = [['Rock','rock'],['Pop','pop'],['Jazz','jazz'],['Klassik','classical'],['Nachrichten','news'],['Elektronisch','electronic'],
+  ['Hip-Hop','hip hop'],['Metal','metal'],['Punk','punk'],['Oldies','oldies'],['80er','80s'],['90er','90s'],['Chillout','chillout'],['Lounge','lounge'],
+  ['Dance','dance'],['House','house'],['Techno','techno'],['Soul','soul'],['Funk','funk'],['Blues','blues'],['Country','country'],['Reggae','reggae'],
+  ['Indie','indie'],['Alternative','alternative'],['Schlager','schlager'],['Volksmusik','folk'],['Latin','latin'],['Weltmusik','world music'],
+  ['Talk','talk'],['Sport','sports'],['Kinder','kids'],['Christlich','christian']];
+const RB_STATES = ['Baden-Württemberg','Bayern','Berlin','Brandenburg','Bremen','Hamburg','Hessen','Mecklenburg-Vorpommern','Niedersachsen',
+  'Nordrhein-Westfalen','Rheinland-Pfalz','Saarland','Sachsen','Sachsen-Anhalt','Schleswig-Holstein','Thüringen'];
+const RB_ORDER = [['clickcount','Meistgehört'],['clicktrend','Gerade beliebt'],['votes','Best bewertet'],['changetimestamp','Neu dabei'],['random','Zufällig']];
+const RB_QUAL = [[0,'Alle'],[128,'ab 128 kbit/s'],[192,'ab 192 kbit/s'],[256,'ab 256 kbit/s'],[320,'ab 320 kbit/s']];
+const rbFlag = cc => cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt(0))) : '🌐';
+const rbName = (type, code, fb) => { try{ return new Intl.DisplayNames(['de'], { type }).of(code) || fb }catch(e){ return fb } };
+const rbHue = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+const rbStation = x => ({ id:x.stationuuid, name:String(x.name || '').trim(), url:x.url_resolved || x.url, icon:x.favicon,
+  info:[x.country, x.codec, x.bitrate ? x.bitrate + ' kbit/s' : ''].filter(Boolean).join(' · ') });
+// Kacheln unter Quelle › Radio
+const RB_HOME = () => [
+  { t:'Meistgehört', big:'▲', f:{ order:'clickcount' } },
+  { t:'Gerade beliebt', big:'↗', f:{ order:'clicktrend' } },
+  { t:'Best bewertet', big:'★', f:{ order:'votes' } },
+  { t:'Neu dabei', big:'✦', f:{ order:'changetimestamp' } },
+  { t:'Genres', big:'♫', pick:'tag' },
+  { t:'Länder', big:'🌍', pick:'country' },
+  { t:'Sprachen', big:'💬', pick:'language' },
+  { t:'Regional', big:'📍', pick:'state' },
+  { t:'Hohe Qualität', big:'HQ', f:{ order:'clickcount', bitrateMin:256 } },
+  { t:'Deutschland', big: rbFlag('DE'), f:{ order:'clickcount', countrycode:'DE', _country:'Deutschland' } },
+  { t:'Zuletzt gehört', big:'↺', recent:true },
+  { t:'Überrasch mich', big:'?', f:{ order:'random' } },
+];
+function rbQuery(f){
+  const q = ['order=' + (f.order || 'clickcount')]; if(f.order !== 'random') q.push('reverse=true');
+  if(f.tag) q.push('tag=' + encodeURIComponent(f.tag));
+  if(f.countrycode) q.push('countrycode=' + f.countrycode);
+  if(f.state) q.push('state=' + encodeURIComponent(f.state));
+  if(f.language) q.push('language=' + encodeURIComponent(f.language));
+  if(f.bitrateMin) q.push('bitrateMin=' + f.bitrateMin);
+  return q.join('&');
+}
+function rbTitle(f){
+  const p = [f._tag, f.state || f._country, f._language, f.bitrateMin ? 'ab ' + f.bitrateMin + ' kbit/s' : ''].filter(Boolean);
+  return p.length ? p.join(' · ') : (RB_ORDER.find(o => o[0] === f.order) || ['', 'Sender'])[1];
+}
+function rbStart(c){
+  if(rbStack[0] && rbStack[0].home && srcStack[0] && srcStack[0].uri === 'rb'){ rbStack[rbStack.length - 1].scroll = $('dSrc').scrollTop;
+    rbPush(c.recent ? { recent:true, t:'Zuletzt gehört' } : c.pick ? { pick:c.pick, t:c.t, fresh:true } : { f:{ ...c.f } }); return }
+  phStack = [];
+  srcStack = [{ uri:'rb', title:'Radio' }]; $('srcQ').value = '';
+  rbStack = [c.recent ? { recent:true, t:'Zuletzt gehört' } : c.pick ? { pick:c.pick, t:c.t, fresh:true } : { f:{ ...c.f } }];
+  rbRender(); $('dSrc').scrollTop = 0;
+}
+function rbPush(v){ rbStack.push(v); rbRender(); $('dSrc').scrollTop = 0 }
+function rbBack(){ if(rbStack.length > 1){ rbStack.pop(); const v = rbStack[rbStack.length - 1]; rbRender().then(() => { if(rbStack[rbStack.length - 1] === v) $('dSrc').scrollTop = v.scroll || 0 }); return true } rbStack = []; srcHome(); return true }
+function rbTile(label, inner, onclick, opts = {}){
+  const b = el('button', {className:'rb-tile' + (opts.cat ? ' cat' : '') + (opts.on ? ' on' : ''), onclick});
+  if(opts.cat) b.style.setProperty('--h', rbHue(label));
+  const sq = el('span', {className:'sq'});
+  if(inner instanceof Node) sq.append(inner); else if(inner) sq.append(el('span', {className:'big', textContent: inner}));
+  else if(opts.cat){ const lb = el('span', {className:'lbl', textContent: label}); if(label.length > 9) lb.classList.add(label.length > 12 ? 'l3' : 'l2'); sq.append(lb); b.classList.add('nolbl') }
+  else sq.innerHTML = '<svg><use href="#i-radio"/></svg>';
+  (opts.badges || []).forEach(x => sq.append(x));
+  b.append(sq, el('b', {textContent: label}));
+  return b;
+}
+// schlichte Linien-Symbole für die Radio-Kategorien
+const RB_SVG = {"Meistgehört": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "Gerade beliebt": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M15 7h6v6\"/>", "Best bewertet": "<path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z\"/>", "Neu dabei": "<path d=\"M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8\"/>", "Genres": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\"/>", "Länder": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5s1.1-6.1 3.5-8.5z\"/>", "Sprachen": "<path d=\"M4 5.5h16v10H9l-5 4z\"/><path d=\"M8 10h8M8 13h5\"/>", "Regional": "<path d=\"M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.4\"/>", "Hohe Qualität": "<path d=\"M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0\"/>", "Zuletzt gehört": "<path d=\"M3.5 12a8.5 8.5 0 1 0 2.5-6\"/><path d=\"M3.5 4v4h4M12 7.5V12l3 2\"/>", "Überrasch mich": "<path d=\"M3 7h3.5c4 0 6 10 10 10H21M18 14l3 3-3 3M3 17h3.5c1.5 0 2.7-1.2 3.7-2.9M14 9.9C15 8.2 16.2 7 17.5 7H21M18 4l3 3-3 3\"/>"};
+const rbIcon = t => { if(!RB_SVG[t]) return null; const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'rb-ic'); s.innerHTML = RB_SVG[t]; return s };
+function rbHomeGrid(){
+  const g = el('div', {className:'rb-grid'});
+  RB_HOME().forEach(c => g.append(rbTile(c.t, rbIcon(c.t) || c.big || null, () => rbStart(c), { cat:true })));
+  return g;
+}
+function rbStationTile(st, now){
+  const isFav = () => favs.some(f => f.id === st.id);
+  let img = null;
+  if(st.icon){ img = el('img', {src: st.icon, alt:'', loading:'lazy'}); img.onerror = () => { const s = img.parentNode; img.remove(); if(s) s.insertAdjacentHTML('afterbegin', '<svg><use href="#i-radio"/></svg>') } }
+  const star = el('span', {className:'fav', textContent:'★'}); star.hidden = !isFav();
+  const badges = [star]; if(now && st.url === now) badges.push(el('span', {className:'now'}));
+  let held = false, tmr = 0;
+  const t = rbTile(st.name, img, () => { if(held){ held = false; return } const v = rbStack[rbStack.length - 1]; if(v) v.scroll = $('dSrc').scrollTop; play(st); closeSource() }, { badges });
+  t.addEventListener('pointerdown', () => { held = false; clearTimeout(tmr); tmr = setTimeout(() => { held = true; toggleFav(st); star.hidden = !isFav(); try{ haptic('tick') }catch(e){} }, 550) });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev => t.addEventListener(ev, () => clearTimeout(tmr)));
+  t.addEventListener('contextmenu', e => e.preventDefault());
+  return t;
+}
+const rbCache = new Map();
+async function rbJSON(path){
+  if(rbCache.has(path)) return rbCache.get(path);
+  const d = await fetch(RB + path).then(r => r.json()); rbCache.set(path, d); return d;
+}
+// Filterleiste: jede Wahl verbindet sich mit den anderen (z. B. Rock + Deutschland + ab 256 kbit/s + best bewertet)
+function rbChips(v){
+  const f = v.f, bar = el('div', {className:'rb-chips'});
+  const chip = (label, on, key) => bar.append(el('button', {className:'rb-chip' + (on ? ' on' : ''), textContent: label + ' ▾', onclick:() => rbPush({ pick:key, t:label, target:v })}));
+  chip((RB_ORDER.find(o => o[0] === (f.order || 'clickcount')) || RB_ORDER[0])[1], false, 'order');
+  chip(f._tag || 'Genre', !!f.tag, 'tag');
+  chip(f.state || f._country || 'Land', !!(f.countrycode || f.state), 'country');
+  chip(f._language || 'Sprache', !!f.language, 'language');
+  chip(f.bitrateMin ? 'ab ' + f.bitrateMin + ' kbit/s' : 'Qualität', !!f.bitrateMin, 'qual');
+  return bar;
+}
+// Auswahl in einer Kachelseite: entweder neue Liste (von den Kacheln unter Radio) oder Filter der offenen Liste ändern
+function rbChoose(v, patch){
+  if(v.target){ Object.assign(v.target.f, patch); v.target.n = 0; rbStack.pop(); rbRender(); return }
+  rbPush({ f: Object.assign({ order:'clickcount' }, patch) });
+}
+async function rbPickGrid(v, grid, box){
+  const cur = v.target ? v.target.f : {};
+  const add = (label, inner, patch, on) => grid.append(rbTile(label, inner, () => rbChoose(v, patch), { cat:true, on }));
+  const none = { tag:'', _tag:'', countrycode:'', state:'', _country:'', language:'', _language:'', bitrateMin:0 };
+  if(v.pick === 'order'){ RB_ORDER.forEach(([k, t]) => add(t, null, { order:k }, (cur.order || 'clickcount') === k)); return }
+  if(v.pick === 'qual'){ RB_QUAL.forEach(([k, t]) => add(t, k ? String(k) : '∗', { bitrateMin:k }, (cur.bitrateMin || 0) === k)); return }
+  if(v.pick === 'tag'){
+    if(v.target) add('Alle', '∗', { tag:none.tag, _tag:'' }, !cur.tag);
+    RB_GENRES.forEach(([t, tag]) => add(t, null, { tag, _tag:t }, cur.tag === tag)); return;
+  }
+  if(v.pick === 'state'){
+    RB_STATES.forEach(s => add(s, null, { countrycode:'DE', state:s, _country:'' }, cur.state === s)); return;
+  }
+  box.append(el('div', {className:'sp-note', textContent:'lade …'}));
+  if(v.pick === 'country'){
+    const d = await rbJSON('countries?order=stationcount&reverse=true&hidebroken=true');
+    if(rbStack[rbStack.length - 1] !== v) return; box.innerHTML = '';
+    if(v.target){ add('Alle', '🌐', { countrycode:'', state:'', _country:'' }, !cur.countrycode); add('Deutschland, Region …', '📍', null, false); grid.lastChild.onclick = () => rbPush({ pick:'state', t:'Regional', target:v.target }) }
+    d.filter(c => c.iso_3166_1 && c.stationcount >= 20).slice(0, 80).forEach(c => {
+      const t = rbName('region', c.iso_3166_1, c.name);
+      add(t, rbFlag(c.iso_3166_1), { countrycode:c.iso_3166_1, state:'', _country:t }, cur.countrycode === c.iso_3166_1 && !cur.state);
+    }); return;
+  }
+  if(v.pick === 'language'){
+    const d = await rbJSON('languages?order=stationcount&reverse=true&hidebroken=true&limit=60');
+    if(rbStack[rbStack.length - 1] !== v) return; box.innerHTML = '';
+    if(v.target) add('Alle', '∗', { language:'', _language:'' }, !cur.language);
+    d.filter(l => l.name && l.stationcount >= 20).forEach(l => {
+      const t = l.iso_639 ? rbName('language', l.iso_639, l.name) : l.name.replace(/^./, c => c.toUpperCase());
+      add(t, null, { language:l.name, _language:t }, cur.language === l.name);
+    });
+  }
+}
+async function rbRender(){
+  srcShowList(); const v = rbStack[rbStack.length - 1], box = $('srcItems');
+  box.innerHTML = '';
+  const grid = el('div', {className:'rb-grid'});
+  const now = lastState && lastState.uri ? String(lastState.uri) : '';
+  if(v.home){
+    $('dTitle').textContent = 'Radio'; box.append(rbHomeGrid());
+    const fav = favs.filter(f => f.kind !== 'music');
+    box.append(el('div', {className:'rb-head', textContent: fav.length ? 'Favoriten · Kachel halten = Favorit merken' : 'Noch keine Radio-Favoriten · Kachel halten = Favorit merken'}));
+    if(fav.length){ const fg = el('div', {className:'rb-grid'}); fav.forEach(s => fg.append(rbStationTile(s, now))); box.append(fg) }
+    return;
+  }
+  if(v.recent){
+    $('dTitle').textContent = 'Zuletzt gehört';
+    const r = recent.filter(x => x.kind !== 'music' && x.url);
+    if(!r.length) box.append(el('div', {className:'sp-note', textContent:'Noch keine Sender gehört.'}));
+    r.forEach(s => grid.append(rbStationTile(s, now))); box.append(grid); return;
+  }
+  if(v.pick){ $('dTitle').textContent = v.t; try{ await rbPickGrid(v, grid, box) }catch(e){ box.innerHTML = ''; box.append(el('div', {className:'sp-note', textContent:'Senderliste nicht erreichbar.'})); return } box.append(grid); return }
+  $('dTitle').textContent = rbTitle(v.f);
+  box.append(rbChips(v));
+  const note = el('div', {className:'sp-note', textContent:'lade …'}); box.append(note);
+  v.n = v.n || 60;
+  try{
+    const q = rbQuery(v.f), d = await rbJSON('stations/search?hidebroken=true&limit=' + v.n + '&' + q + (v.f.order === 'random' ? '&_=' + (v.seed = v.seed || Date.now()) : ''));
+    if(rbStack[rbStack.length - 1] !== v) return; note.remove();
+    const seen = new Set(), list = d.map(rbStation).filter(s => s.url && s.name && !seen.has(s.name.toLowerCase()) && seen.add(s.name.toLowerCase()));
+    if(!list.length) box.append(el('div', {className:'sp-note', textContent:'Keine Sender für diese Kombination.'}));
+    list.forEach(s => grid.append(rbStationTile(s, now))); box.append(grid);
+    if(d.length >= v.n && v.n < 300 && v.f.order !== 'random') box.append(el('button', {className:'rb-more', textContent:'Mehr Sender', onclick:() => { v.n += 60; rbRender() }}));
+  }catch(e){ note.textContent = 'Senderliste nicht erreichbar.' }
+}
+/* ---------- Handy-Musik als Kacheln ---------- */
+let phStack = [];
+const phCache = new Map();
+// Einstieg: schlichte Linien-Symbole wie im Rest der App
+const PH_SVG = {
+  'Alben': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/>',
+  'Künstler': '<circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c.9-3.9 3.7-6 7.2-6s6.3 2.1 7.2 6"/>',
+  'Ordner': '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+  'Alle Lieder': '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>' };
+const PH_GLYPH = new Proxy({}, { get: (_, k) => { if(!PH_SVG[k]) return undefined; const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.innerHTML = PH_SVG[k]; return s } });
+const phTileIcon = id => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.innerHTML = '<use href="#i-' + id + '"/>'; return s };
+function phOpen(node){
+  rbStack = []; srcStack = [{ uri:'ph', title: node.title }]; $('srcQ').value = '';
+  phStack = [{ uri: node.uri, title: node.title, root: node.key === 'phone' }];
+  phRender(); $('dSrc').scrollTop = 0;
+}
+function phPush(v){ const cur = phStack[phStack.length - 1]; if(cur) cur.scroll = $('dSrc').scrollTop; phStack.push(v); phRender(); $('dSrc').scrollTop = 0 }
+function phBack(){
+  if(phStack.length > 1){ phStack.pop(); const v = phStack[phStack.length - 1]; phRender().then(() => { if(phStack[phStack.length - 1] === v) $('dSrc').scrollTop = v.scroll || 0 }); return true }
+  phStack = []; srcHome(); return true;
+}
+async function phRender(){
+  srcShowList(); const v = phStack[phStack.length - 1], box = $('srcItems');
+  $('dTitle').textContent = v.title; box.innerHTML = '';
+  let items = phCache.get(v.uri);
+  if(!items){
+    box.append(el('div', {className:'sp-note', textContent:'lade …'}));
+    try{ items = v.uri === 'hd' ? await phHdItems() : await browseItems(v.uri); phCache.set(v.uri, items) }
+    catch(e){ if(phStack[phStack.length - 1] !== v) return; box.innerHTML = '';
+      box.append(el('div', {className:'sp-note', textContent: e && e.message === 'perm' ? 'Bitte im Fenster den Zugriff auf die Musik erlauben, dann erneut öffnen.' : 'Nicht erreichbar.'})); return }
+    if(phStack[phStack.length - 1] !== v) return; box.innerHTML = '';
+  }
+  const songs = items.filter(x => LEAF.includes(x.type)), now = nowUri();
+  if(!items.length){ box.append(el('div', {className:'sp-note', textContent:'Hier ist nichts.'})); return }
+  if(songs.length > 1) box.append(el('button', {className:'rb-more ph-all', textContent:'▶  Alles abspielen · ' + songs.length + ' Titel', onclick:() => { v.scroll = $('dSrc').scrollTop; srcPlay(songs, 0, v) }}));
+  const grid = el('div', {className:'rb-grid'}); box.append(grid);
+  const max = v.n || 240, list = items.slice(0, max);
+  list.forEach(it => {
+    const leaf = LEAF.includes(it.type), raw = it.title || it.name || it.uri, label = leaf ? raw : String(raw).split('/').filter(Boolean).pop() || raw;
+    let img = null;
+    if(it.albumart){ img = el('img', {src: it.albumart, alt:'', loading:'lazy'}); img.onerror = () => { const s = img.parentNode; img.remove(); if(s) s.prepend(phTileIcon(leaf ? 'note' : 'folder')) } }
+    const badges = leaf && now && String(it.uri) === now ? [el('span', {className:'now'})] : [];
+    const t = rbTile(label, img || (v.root && PH_GLYPH[label]) || phTileIcon(leaf ? 'note' : (v.root ? 'list' : 'folder')), () => {
+      if(leaf){ v.scroll = $('dSrc').scrollTop; srcPlay(songs, songs.indexOf(it), v); return }
+      phPush({ uri: it.uri, title: label });
+    }, { badges });
+    if(leaf && it.artist && !v.root) t.title = it.artist;
+    if(!v.root || leaf){
+      const mf = musicFav(it), isF = () => favs.some(f => f.id === mf.id), star = el('span', {className:'fav', textContent:'★'}); star.hidden = !isF();
+      if(!leaf){ const u = String(it.uri); if(/\/K\u00fcnstler\/[^/]+$/.test(u)) mf.info = 'Musik · Künstler'; else if(/\/Alben\/[^/]+$/.test(u) || it.type === 'album') mf.info = ['Musik · Album', it.artist].filter(Boolean).join(' · ') }
+      t.querySelector('.sq').append(star);
+      let held = false, tmr = 0; const go = t.onclick; t.onclick = e => { if(held){ held = false; return } go && go(e) };
+      t.addEventListener('pointerdown', () => { held = false; clearTimeout(tmr); tmr = setTimeout(() => { held = true; toggleFav(mf); star.hidden = !isF(); try{ haptic('tick') }catch(e){} }, 550) });
+      ['pointerup','pointercancel','pointerleave'].forEach(ev => t.addEventListener(ev, () => clearTimeout(tmr)));
+      t.addEventListener('contextmenu', e => e.preventDefault());
+    }
+    if(leaf){ t.dataset.uri = String(it.uri); t.classList.toggle('on', !!now && String(it.uri) === now) }
+    grid.append(t);
+  });
+  if(items.length > max) box.append(el('button', {className:'rb-more', textContent:'Mehr anzeigen', onclick:() => { v.n = max + 240; v.scroll = $('dSrc').scrollTop; phRender().then(() => $('dSrc').scrollTop = v.scroll) }}));
+}
+// laufendes Lied in den Kacheln markieren (wandert mit, wenn das nächste Lied startet)
+setInterval(() => { if(!(srcStack[0] && srcStack[0].uri === 'ph')) return; const now = nowUri();
+  document.querySelectorAll('#srcItems .rb-tile[data-uri]').forEach(t => { const on = !!now && t.dataset.uri === now; if(t.classList.contains('on') !== on){ t.classList.toggle('on', on); const sq = t.querySelector('.sq'), d = sq && sq.querySelector('.now'); if(on && !d) sq.append(el('span', {className:'now'})); if(!on && d) d.remove() } }) }, 1000);
 function srcStationRow(st, now){
   const icon = st.icon ? el('img', {className:'art', src: st.icon, alt:''}) : 'radio';
   if(st.icon) icon.onerror = () => { const d = el('span'); d.innerHTML = '<svg><use href="#i-radio"/></svg>'; icon.replaceWith(d.firstChild) };
@@ -2255,8 +2677,22 @@ function srcStationRow(st, now){
   return srcRow(icon, st.name, st.info || '', () => { play(st); closeSource() }, now && st.url === now ? el('span', {className:'dot'}) : star);
 }
 
-function srcPhone(){ $('srcPhoneSub').textContent = 'Musik vom Handy abspielen kommt in einer späteren Version' }
+function srcPhone(){ $('srcPhoneSub').textContent = PHONE_OK ? 'Unter Quelle › Handy' : 'Musik vom Handy abspielen kommt in einer späteren Version' }
+// Musik vom Handy: die App liefert die Liste (Alben, Künstler, Ordner, alle Lieder); Lieder sind WLAN-Adressen des Handys
+const PHONE_OK = !!(window.Android && Android.phoneBrowse);
+async function phoneItems(uri){
+  const r = Android.phoneBrowse(uri);
+  if(r === 'PERM'){ try{ Android.phonePerm() }catch(e){} throw new Error('perm') }
+  return JSON.parse(r || '[]');
+}
+window.onPhonePerm = ok => {
+  for(const k of [...srcKids.keys()]) if(k === 'phone' || k.startsWith('phone/')) srcKids.delete(k);
+  if(!ok) return;
+  const open = [...srcOpen].filter(k => k === 'phone' || k.startsWith('phone/'));
+  Promise.all(open.map(k => srcLoadKids({ key:k, uri:k, kind:'folder' }))).then(() => renderSrcTree('phone'));
+};
 function openSourceView(kind){
+  if(kind === 'phone' && PHONE_OK){ srcOpen.add('phone'); srcOrder.push('phone'); srcLoadKids(ROOTS().find(n => n.key === 'phone')).then(() => renderSrcTree('phone')); return }
   if(kind === 'phone'){
     $('srcInfo').className = 'note';
     $('srcInfo').textContent = 'Musik vom Handy auf den Pis abspielen ist eine Idee für eine spätere Version der App.';
@@ -2318,9 +2754,9 @@ function fitDrawer(){
   const pad = parseFloat(getComputedStyle(p).paddingBottom) || 0;
   const below = pr.bottom - pad - (dr.top + lift);                                   // Platz ohne Anheben
   const need = d.querySelector('.dhead').offsetHeight + body.scrollHeight;
-  const maxLift = Math.max(0, $('cover').offsetHeight - 150);                        // ♪ und ⋮ bleiben sichtbar
-  const L = Math.round(Math.min(Math.max(0, need - below), maxLift));
-  if(L !== target){ p.dataset.lift = L; p.style.setProperty('--lift', L + 'px') }
+  const maxLift = Math.max(0, $('cover').offsetHeight - 45);                        // ♪ und ⋮ bleiben sichtbar
+  const L = Math.round((drawer === 'queue' || drawer === 'src') ? maxLift : Math.min(Math.max(0, need - below), maxLift));   // Wiedergabeliste rastet immer ganz oben ein
+  if(L !== target){ p.dataset.lift = L; if(!drag.live) p.style.setProperty('--lift', L + 'px') }
   d.style.maxHeight = Math.max(80, below + L) + 'px';
 }
 new MutationObserver(() => requestAnimationFrame(fitDrawer)).observe(document.getElementById('drawer'), { childList:true, subtree:true });
@@ -2358,6 +2794,16 @@ function openPicker(btn){
 }
 function closePicker(){ $('picker').hidden = true; if(drawer === 'pick') closeDrawer() }
 document.addEventListener('keydown', e => { if(e.key === 'Escape'){ if(!$('picker').hidden) closePicker(); closeMenu() } });
+const PK_SVG = {"speaker": "<rect x=\"6\" y=\"2.8\" width=\"12\" height=\"18.4\" rx=\"2.5\"/><circle cx=\"12\" cy=\"14.2\" r=\"3.4\"/><circle cx=\"12\" cy=\"7.2\" r=\"1.1\"/>", "tv": "<rect x=\"2.8\" y=\"4.5\" width=\"18.4\" height=\"12\" rx=\"2\"/><path d=\"M8.5 20h7\"/>", "phone": "<rect x=\"6.8\" y=\"2.8\" width=\"10.4\" height=\"18.4\" rx=\"2.2\"/><path d=\"M11 18h2\"/>", "receiver": "<rect x=\"2.8\" y=\"7\" width=\"18.4\" height=\"9.5\" rx=\"1.8\"/><circle cx=\"16.5\" cy=\"11.75\" r=\"2.2\"/><path d=\"M6 10.5h5M6 13h3\"/>"};
+const pkKind = d => { const n = (d.name + ' ' + d.host).toLowerCase();
+  return /handy|phone|127\.0\.0\.1|47800/.test(n) ? 'phone' : /tv|fernseh|chromecast|shield/.test(n) ? 'tv' : /denon|receiver|marantz|yamaha|onkyo|verst/.test(n) ? 'receiver' : 'speaker' };
+function pkTile(row, d, st){
+  row.classList.add('tile');
+  const sq = el('div', {className:'pk-sq'}); const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24'); s.innerHTML = PK_SVG[pkKind(d)]; sq.append(s);
+  if(st && st.status === 'play') sq.append(el('span', {className:'now'}));
+  row.prepend(sq);
+}
 async function loadPicker(){
   const list = $('pkList');
   if(!list.children.length) list.append(el('div', {className:'empty', textContent:'lade …'}));
@@ -2381,11 +2827,18 @@ async function loadPicker(){
       r.onchange = () => api('commands/?cmd=volume&volume=' + r.value, undefined, d.host).then(loadMulti).catch(() => {});
       info.append(r);
     }
-    row.append(dot, info);
+    row.append(dot, info); pkTile(row, d, st);
     // kurz tippen = nur hier spielen · lange drücken (1 s) = dazunehmen / herausnehmen
     if(st || sel) pressRoom(row, i);
     list.append(row);
   });
+  // Lautstärke bei mehreren Geräten: unter den Kacheln je Gerät eine breite Zeile mit großem Regler
+  const vols = [...list.querySelectorAll('.pk-vol')];
+  if(vols.length){ const box = el('div', {className:'pk-vols'});
+    vols.forEach(r => { const row = r.closest('.pk-row'), n = row.querySelector('.pk-info .n').textContent, line = el('div', {className:'pk-vline'}), val = el('span', {className:'pk-vval', textContent: r.value});
+      const ic = row.querySelector('.pk-sq svg'); if(ic){ const vic = el('span', {className:'pk-vic'}); vic.append(ic.cloneNode(true)); line.append(vic) }
+      const fill = () => { val.textContent = r.value; r.style.setProperty('--p', r.value + '%') }; fill(); r.addEventListener('input', fill); const mid = el('div', {className:'pk-vmid'}), top = el('div', {className:'pk-vtop'}); top.append(el('span', {className:'pk-vname', textContent: n}), val); mid.append(top, r); line.append(mid); box.append(line) });
+    list.append(box) }
 }
 
 /* ---------- Wiedergabe auf: kurz = umspringen, lang = dazunehmen ---------- */
@@ -2440,7 +2893,12 @@ async function soloRoom(i){
   const st = await api('getState').catch(() => null);
   const playing = st && st.status === 'play';
   const item = playing ? await currentItem().catch(() => null) : null;
-  if(item && i !== cur) await postJSON('replaceAndPlay', { item }, h).catch(() => {});
+  if(item && i !== cur){
+    // an derselben Stelle weiterspielen (nicht von vorne), außer bei Radio
+    const atMs = !isRadio(st) && Number(st.seek) > 3000 ? Number(st.seek) : 0, t0 = Date.now();
+    await postJSON('replaceAndPlay', { item }, h).catch(() => {});
+    if(atMs) setTimeout(() => api('commands/?cmd=seek&position=' + Math.round((atMs + Date.now() - t0) / 1000), undefined, h).catch(() => {}), 1200);
+  }
   if(playing) others.forEach(x => api('commands/?cmd=stop', undefined, x).catch(() => {}));
   group = []; store.set('group', group);
   if(i !== cur) selectDev(i);
@@ -3223,8 +3681,7 @@ function alNode(box, node){
     }else alNode(kids, { key: it.uri, uri: it.uri, kind:'folder', icon: it.type === 'playlist' ? 'list' : 'folder', title: it.title || it.uri, sub: it.artist || '' });
   });
 }
-$('setLock').classList.toggle('on', !!store.get('lockView', false));
-holdPress($('setLock'), () => {}, () => { const v = !store.get('lockView', false); store.set('lockView', v); $('setLock').classList.toggle('on', v); haptic(v ? 'on' : 'off'); try{ if(window.Android && Android.setLockView) Android.setLockView(v) }catch(e){} });
+store.set('lockView', false);
 holdPress($('alFade'), () => {}, () => { const v = !store.get('fade:' + alHost, false); store.set('fade:' + alHost, v); $('alFade').classList.toggle('on', v); haptic(v ? 'on' : 'off') });
 async function saveAlarmFor(h, hhmm, f, enabled){
   if(f && f.id && !f.item && f.url) f = { kind:'radio', name:f.name, url:f.url };
@@ -3314,6 +3771,191 @@ setTimeout(() => $('player').classList.remove('boot'), 600);
 if(alarmHost() !== host) alarmSocket();
 setInterval(poll, 3000);
 setInterval(() => sock && sock.connected && sock.emit('getSleep'), 30000);
+
+// Ausgerollte Liste (Wiedergabe auf, Quelle, Favoriten …): nach unten wischen schließt sie
+function swipeDownClose(box, scroller, close){
+  let y0 = null, x0 = 0, top0 = 0, ly = 0, lx = 0, onHead = false;
+  box.addEventListener('touchstart', e => { const t = e.touches[0]; y0 = ly = t.clientY; x0 = lx = t.clientX; const sc = scroller(); top0 = sc ? sc.scrollTop : 0; onHead = !!e.target.closest('.dhead') }, { passive:true });
+  box.addEventListener('touchmove', e => { const t = e.touches[0]; ly = t.clientY; lx = t.clientX }, { passive:true });
+  const fin = () => {
+    if(y0 === null) return; const dy = ly - y0, dx = Math.abs(lx - x0); y0 = null;
+    const sc = scroller();
+    if(dy > 60 && dx < dy * .7 && (onHead || (top0 <= 0 && (!sc || sc.scrollTop <= 0)))){ if(close(onHead) !== false) haptic('tick') }
+  };
+  box.addEventListener('touchend', fin, { passive:true });
+  box.addEventListener('touchcancel', fin, { passive:true });
+}
+swipeDownClose($('drawer'), () => $('drawer').querySelector('.dbody:not([hidden])'), h => { if(drawer !== 'pick' && !h) return false; closeDrawer() });
+swipeDownClose($('picker'), () => $('pkList'), () => closePicker());
+// Tasten für die ausrollenden Listen: auch auslösen, wenn der Finger beim Tippen leicht verrutscht
+function sureTap(btn, fn){
+  let x0 = 0, y0 = 0, t0 = 0, done = 0;
+  btn.onclick = null;
+  btn.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; t0 = Date.now() });
+  btn.addEventListener('pointerup', e => {
+    if(Date.now() - t0 > 800 || Math.hypot(e.clientX - x0, e.clientY - y0) > 30) return;
+    done = Date.now(); e.preventDefault(); fn();
+  });
+  btn.addEventListener('pointercancel', e => {
+    if(Date.now() - t0 > 800 || Math.hypot(e.clientX - x0, e.clientY - y0) > 30) return;
+    done = Date.now(); fn();
+  });
+  btn.addEventListener('click', e => { if(Date.now() - done < 700) return; fn() });
+  btn.style.touchAction = 'manipulation';
+}
+sureTap($('castBtn'), () => openPicker($('castBtn')));
+sureTap($('srcBtn'), () => openSource($('srcBtn')));
+sureTap($('c-list'), () => openDrawer('favs'));
+
+// Andere Fassung des Liedtexts (die Datenbank hat oft mehrere, je nach Aufnahme)
+const lyCands = {};
+function lyAltNote(){ const c = lyCands[lyKey]; const d = lyCache[lyKey]; $('lyAlt').textContent = c && c.length > 1 ? 'andere Fassung (' + (Math.max(0, c.findIndex(x => d && x.id === d.id)) + 1) + '/' + c.length + ')' : 'andere Fassung' }
+async function lyNextVersion(){
+  const st = lastState, key = lyKey; if(!key) return;
+  let c = lyCands[key];
+  if(!c){
+    $('lyAlt').textContent = 'suche …';
+    c = await fetch('https://lrclib.net/api/search?' + new URLSearchParams({ track_name: st.title || '', artist_name: st.artist || '' })).then(r => r.ok ? r.json() : []).catch(() => []);
+    const dur = Number(st.duration) || 0;
+    c = (c || []).filter(x => x && x.syncedLyrics);
+    c.sort((x, y) => dur ? Math.abs((x.duration || 0) - dur) - Math.abs((y.duration || 0) - dur) : 0);
+    const cur = lyCache[key]; if(cur && cur.syncedLyrics && !c.some(x => x.id === cur.id)) c.unshift(cur);
+    lyCands[key] = c;
+  }
+  if(key !== lyKey) return;
+  if(c.length < 2){ $('lyAlt').textContent = 'keine andere Fassung'; setTimeout(lyAltNote, 2000); return }
+  const cur = lyCache[key], i = Math.max(0, c.findIndex(x => cur && x.id === cur.id));
+  const next = c[(i + 1) % c.length];
+  lyCache[key] = next; store.set('lyPick:' + key, next.id); haptic('tick');
+  loadLyrics();
+}
+['pointerdown','pointerup','touchstart','click'].forEach(ev => $('lyAlt').addEventListener(ev, e => e.stopPropagation(), { passive: ev !== 'click' }));
+$('lyAlt').addEventListener('click', e => { e.preventDefault(); lyNextVersion() });
+
+document.addEventListener('selectstart', e => { const t = e.target && (e.target.closest ? e.target : e.target.parentElement); if(t && t.closest && t.closest('#lyrics')) e.preventDefault() }, true);
+
+(function(){
+  const a = $('srcBtn'), b = $('c-list'); if(!a || !b || a.dataset.swapped) return;
+  const pa = document.createElement('span'); a.replaceWith(pa); b.replaceWith(a); pa.replaceWith(b);
+  const ca = a.className, cb = b.className; a.className = cb; b.className = ca;
+  a.dataset.swapped = b.dataset.swapped = '1';
+})();
+
+
+// Schrittweite (2/5/10) auch für den Android-Balken
+(function(){ const tell = () => { try{ if(window.Android && Android.setVolStep) Android.setVolStep(volStepSize) }catch(e){} }; tell();
+  document.querySelectorAll('#stepBtns button').forEach(b => b.addEventListener('click', () => setTimeout(tell, 0))) })();
+(function(){ let last = null; setInterval(() => { try{ const g = groupHosts().length > 1; if(g !== last && window.Android && Android.setGroupMode){ last = g; Android.setGroupMode(g) } }catch(e){} }, 800) })();
+
+/* ---------- Quelle: Startseite als Kacheln ---------- */
+function srcRootTiles(){
+  const box = $('srcTree'); box.innerHTML = '';
+  const grid = el('div', {className:'rb-grid src-roots'}); box.append(grid);
+  const now = nowUri();
+  ROOTS().forEach(node => {
+    const ic = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ic.innerHTML = '<use href="#i-' + node.icon + '"/>';
+    const inside = now && (node.kind === 'hd' ? now.startsWith('music-library/') && !(node.uri && now.startsWith(node.uri)) : node.uri && now.startsWith(node.uri + '/'));
+    const t = rbTile(node.title, ic, () => srcRootOpen(node), { badges: inside ? [el('span', {className:'now'})] : [] });
+    t.title = node.sub || '';
+    if(node.dim) t.classList.add('dim');
+    grid.append(t);
+  });
+  const dimNote = ROOTS().find(n => n.dim && n.sub);
+  if(dimNote && box.dataset.note) box.append(el('div', {className:'sp-note', textContent: dimNote.title + ': ' + dimNote.sub}));
+}
+function srcRootOpen(node){
+  if(node.dim){ $('srcTree').dataset.note = '1'; srcRootTiles(); return }
+  if(node.kind === 'radio'){ phStack = []; srcStack = [{ uri:'rb', title:'Radio' }]; $('srcQ').value = ''; rbStack = [{ home:true, t:'Radio' }]; rbRender(); $('dSrc').scrollTop = 0; return }
+  if(node.kind === 'hd') return phOpen({ uri:'hd', title: node.title });
+  return phOpen(node);
+}
+async function phHdItems(){ if(!hdInfo || !hdInfo.items) await hdProbe(); return (hdInfo && hdInfo.items) || [] }
+// „Diesen Ordner öffnen“: gleich die Kachel-Seite des laufenden Ordners
+function srcOpenFolder(){
+  if(!srcFolder) return;
+  // ganzen Weg als Ebenen aufbauen, damit Zurück-Wischen Ebene für Ebene hochgeht
+  const f = srcFolder, roots = ROOTS();
+  let root = roots.find(r => r.kind === 'folder' && r.uri && (f === r.uri || f.startsWith(r.uri + '/'))), base, stack;
+  if(root){ base = root.uri; stack = [{ uri: root.uri, title: root.title, root: root.key === 'phone' }] }
+  else{ const hd = roots.find(r => r.kind === 'hd'); base = (hdInfo && hdInfo.skip && f.startsWith(hdInfo.skip)) ? hdInfo.skip : 'music-library'; stack = [{ uri:'hd', title: hd ? hd.title : 'Server' }];
+    if(base === 'music-library'){ const seg0 = f.slice(base.length + 1).split('/')[0]; if(seg0){ base += '/' + seg0; stack.push({ uri: base, title: seg0 }) } } }
+  let u = base; f.slice(base.length + 1).split('/').filter(Boolean).forEach(seg => { u += '/' + seg; stack.push({ uri: u, title: seg }) });
+  rbStack = []; phStack = stack; srcStack = [{ uri:'ph', title: stack[0].title }]; $('srcQ').value = '';
+  phRender().then(() => { const c = document.querySelector('#srcItems .rb-tile.on'); if(c) c.scrollIntoView({ block:'center' }) });
+}
+
+let srcStripOn = false;   // nur beim Wiederöffnen der Quelle (es läuft schon etwas)
+function srcStripCur(){
+  const s = srcStack[0]; if(!s) return '';
+  if(s.uri === 'rb') return 'radio';
+  if(s.uri === 'ph' && phStack[0]){ const u = phStack[0].uri; const n = ROOTS().find(r => r.kind === 'hd' ? u === 'hd' : r.uri && (u === r.uri || u.startsWith(r.uri + '/')));
+    return n ? n.key : (u.startsWith('music-library') ? 'hd' : '') }
+  return '';
+}
+// Leiste merkt sich je Quelle, wo du warst; ohne gemerkte Stelle führt die laufende Quelle direkt zum laufenden Ordner
+const srcSaved = {};
+function srcStripJump(node, cur){
+  const sc = $('dSrc').scrollTop;
+  if(cur) srcSaved[cur] = srcStack[0].uri === 'rb' ? { rb: rbStack.slice(), scroll: sc } : { ph: phStack.slice(), scroll: sc };
+  const sv = srcSaved[node.key];
+  if(sv && sv.ph){ rbStack = []; phStack = sv.ph; srcStack = [{ uri:'ph', title: node.title }]; phRender().then(() => $('dSrc').scrollTop = sv.scroll || 0); return }
+  if(sv && sv.rb){ phStack = []; rbStack = sv.rb; srcStack = [{ uri:'rb', title:'Radio' }]; rbRender().then(() => $('dSrc').scrollTop = sv.scroll || 0); return }
+  const now = nowUri(), playingHere = srcFolder && now && (node.kind === 'hd' ? now.startsWith('music-library/') && !ROOTS().some(r => r.kind === 'folder' && r.uri && now.startsWith(r.uri + '/')) : node.uri && now.startsWith(node.uri + '/'));
+  if(playingHere){ srcOpenFolder(); return }
+  srcRootOpen(node);
+}
+function renderSrcStrip(){
+  let bar = $('srcStrip');
+  if(!bar){ bar = el('div', {id:'srcStrip', className:'src-strip'}); $('srcItems').before(bar) }
+  const s = srcStack[0], show = srcStripOn && s && (s.uri === 'rb' || s.uri === 'ph');
+  bar.hidden = !show; if(!show) return;
+  const cur = srcStripCur(); bar.innerHTML = '';
+  ROOTS().forEach(node => {
+    const b = el('button', {className:'ss-tile' + (node.key === cur ? ' cur' : '') + (node.dim ? ' dim' : ''), onclick:() => { if(node.key === cur || node.dim) return; try{ haptic('tick') }catch(e){} srcStripJump(node, cur) }});
+    b.innerHTML = '<svg><use href="#i-' + node.icon + '"/></svg>'; b.append(el('span', {textContent: node.title}));
+    bar.append(b);
+  });
+}
+
+/* ---------- Startseite im Kachel-Stil ---------- */
+function homeInit(){
+  const old = $('tab-fav') && $('tab-fav').closest('.card'); if(!old || $('homeNew')) return;
+  const box = el('div', {id:'homeNew', className:'card home-card'}); old.before(box); old.classList.add('home-old');
+  const tc = $('sleepBtns') && $('sleepBtns').closest('.card'); if(tc) tc.classList.add('home-timer');
+  homeRender();
+}
+function homeIcon(id){ const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.innerHTML = '<use href="#i-' + id + '"/>'; return s }
+function homeRender(){
+  const box = $('homeNew'); if(!box) return; box.innerHTML = '';
+  box.append(el('div', {className:'sec', textContent:'Quelle'}));
+  const g = el('div', {className:'rb-grid'});
+  ROOTS().forEach(node => {
+    const t = rbTile(node.title, homeIcon(node.icon), () => { if(node.dim) return; setLevel(1); setTimeout(() => { if(drawer !== 'src') openSource(); srcRootOpen(node) }, 60) });
+    if(node.dim) t.classList.add('dim'); g.append(t);
+  });
+  box.append(g);
+  box.append(el('div', {className:'sec', textContent:'Favoriten'}));
+  const fv = favs.slice();
+  if(!fv.length){ box.append(el('div', {className:'sp-note', textContent:'Noch keine Favoriten. In der Quelle eine Kachel gedrückt halten, um sie zu merken.'})); return }
+  const now = nowUri(), fg = el('div', {className:'rb-grid'});
+  fv.forEach(f => {
+    let art = f.icon || (f.item && f.item.albumart) || ''; if(art && typeof absArt === 'function') art = absArt(art);
+    let img = null;
+    if(art){ img = el('img', {src: art, alt:'', loading:'lazy'}); img.onerror = () => { const s = img.parentNode; img.remove(); if(s) s.prepend(homeIcon(f.kind === 'music' ? 'note' : 'radio')) } }
+    const playing = now && ((f.url && f.url === now) || (f.item && f.item.uri && (now === f.item.uri || now.startsWith(f.item.uri + '/'))));
+    let held = false, tmr = 0;
+    const t = rbTile(f.name, img || homeIcon(f.kind === 'music' ? 'note' : 'radio'), () => { if(held){ held = false; return } play(f) }, { on: !!playing, badges: playing ? [el('span', {className:'now'})] : [] });
+    t.title = (f.info || '') + ' · halten = aus Favoriten entfernen';
+    t.addEventListener('pointerdown', () => { held = false; clearTimeout(tmr); tmr = setTimeout(() => { held = true; try{ haptic('tick') }catch(e){} toggleFav(f) }, 650) });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev => t.addEventListener(ev, () => clearTimeout(tmr)));
+    t.addEventListener('contextmenu', e => e.preventDefault());
+    fg.append(t);
+  });
+  box.append(fg, el('div', {className:'rb-head home-hint', textContent:'Antippen spielt · halten entfernt'}));
+}
+{ const _tf = toggleFav; toggleFav = function(s){ const r = _tf.apply(this, arguments); homeRender(); return r } }
+setInterval(() => { const b = $('homeNew'); if(b && b.offsetParent){ const sig = nowUri() + '|' + favs.length; if(b.dataset.sig !== sig){ b.dataset.sig = sig; homeRender() } } }, 1500);
+homeInit();
 </script>
 </body>
 </html>
